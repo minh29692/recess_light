@@ -38,7 +38,7 @@ All features are concentric about the Z-axis (`X = 0, Y = 0`), with `Z = 0` at t
 | Bayonet tab root pitch diameter | `D_tab_root` | `57.3 mm` | Inner wall (`R = 28.65 mm`) clears `Ø57.0 mm` housing slot inner wall by `0.15 mm` |
 | Bayonet tab tangential width | `W_tab` | `6.3 mm` | Housing entry cutout is `7.2 mm` wide (`0.45 mm` clearance/side — do not widen) |
 | Bayonet stem radial thickness | `t_tab_stem` | `0.90 mm` | **Constrained by `1.2 mm` housing locking channel** (`Ø57.0–59.4 mm`); prints as 2 solid 0.45 mm walls (+ `1.2 mm` base fillet below housing face) |
-| Bayonet tab height (above inner collar) | `H_tab` | `6.0 mm → 5.5 mm` | `6.0 mm` leading entry clearance tapering via a `0.5 mm` self-tightening wedge down to `5.5 mm` (**clockwise** twist to lock) |
+| Bayonet tab height (above inner collar) | `H_tab` | `6.0 mm` | Flat 90° underside (`Z = 7.4 mm`) for clean single-layer printing and twist-lock seating |
 | Bayonet L-hook total outer depth | `D_hook_total` | `2.45 mm` | Stem inner `R = 28.65 mm` to L-foot tip `R = 31.1 mm` (`Ø62.2 mm` tip circle, `0.4 mm` clear of `Ø63.0 mm` entry slot) |
 | Bayonet L-hook foot thickness | `t_hook` | `1.4 mm` | Flat 90° underside for positive twist-lock engagement (requires light support) |
 
@@ -50,11 +50,11 @@ All features are concentric about the Z-axis (`X = 0, Y = 0`), with `Z = 0` at t
 
 *Left half cuts through a solid bridge (`H_total = 8.5 mm`); right half cuts through a vent slot and bayonet L-tab (top at `Z = 8.8 mm`, protruding `+0.3 mm` above the outer rim). The `0.90 mm` stem (`Ø57.3–59.1 mm`) fits cleanly inside the housing's `1.2 mm` locking channel (`Ø57.0–59.4 mm`) with a `1.2 mm` base root fillet below the housing face.*
 
-**2. Detail B: Bayonet L-Foot Self-Tightening Wedge (`design_bayonet_wedge.png`)**
+**2. Detail B: Bayonet L-Foot Tangential View (`design_bayonet_wedge.png`)**
 
-![Detail B bayonet L-foot tangential wedge](asset/design_bayonet_wedge.png)
+![Detail B bayonet L-foot tangential view](asset/design_bayonet_wedge.png)
 
-*Tangential view of the `6.3 mm` wide L-foot showing the `0.5 mm` self-tightening wedge (`6.0 mm` entry height tapering down to `5.5 mm` locked height).*
+*Tangential view of the `6.3 mm` wide L-foot showing the flat `6.0 mm` underside (`1.4 mm` foot thickness) for clean single-layer printing on tree supports.*
 
 **3. Detail C: Glass Press-Fit Pocket & 3× Crush-Ribs (`design_glass_pocket.png`)**
 
@@ -85,7 +85,7 @@ Because the cover uses a **twist-lock / bayonet** mechanism (push in, rotate sli
    - Therefore, the upper stem that slides through the locking channel must stay at **`0.90 mm` radial thickness** (`R = 28.65–29.55 mm`, leaving `0.15 mm` clearance per side and printing as 2 solid 0.45 mm FDM perimeter walls — ~30% thicker / ~1.65× stronger in bending than the `0.7 mm` original), and tangential width must remain **`6.3 mm`** (`0.45 mm` clearance per side).
    - Add a **`1.2 mm` inner root fillet** at the collar base (`Z = 1.4 → 2.6 mm`, which stays *below* the housing locking channel) to eliminate the sharp stress concentration where the original tabs snapped.
    - Keep the **outer L-foot tip at `Ø62.2 mm`** (`R = 31.1 mm`, `1.55 mm` catch overhang, `0.4 mm` radial clearance inside the `Ø63.0 mm` entry cutout).
-   - **Self-Tightening Bayonet Wedge (`6.0 → 5.5 mm`, Clockwise Lock):** Keep the L-foot underside flat radially, but slope it tangentially from **`6.0 mm` at the leading clockwise edge down to `5.5 mm` at the trailing edge** across the `6.3 mm` width (`0.5 mm` wedge). This lets the tab enter easily at `6.0 mm` clearance and progressively pull the trim ring tight against the ceiling as you twist **clockwise** (looking up).
+   - **Flat 90° Bayonet Underside (`6.0 mm`):** Keep the L-foot underside completely flat at `6.0 mm` above the inner collar (`Z = 7.4 mm`) so it prints on a single horizontal layer over tree supports with clean breakaway and avoids extra axial wedging tension on the `0.90 mm` stem during clockwise twist-lock installation.
 2. **Slicer Strength Tuning (Z-Axis Layer Adhesion):**
    - Print with **4–5 walls/perimeters** so the bayonet stems are 100% solid plastic.
    - Print `+5 °C` warmer within filament spec and reduce part cooling (20–30% for PETG, 0–15% for ASA/ABS) to maximize interlayer bond strength against twist torque.
@@ -126,7 +126,7 @@ Because the cover uses a **twist-lock / bayonet** mechanism (push in, rotate sli
 
 Before printing the full `8.5 mm` trim ring in final heat-resistant filament:
 
-1. **Print a Bayonet & Glass-Pocket Test Ring (~15 min, PLA is fine):** Export a thin (`2.5 mm` base) test ring containing the **`Ø42.2 mm` glass press-fit pocket** (with crush-ribs) and the **3 twist-lock bayonet tabs** (`6.0 → 5.5 mm` self-tightening wedge).
+1. **Print a Bayonet & Glass-Pocket Test Ring (~15 min, PLA is fine):** Export a thin (`2.5 mm` base) test ring containing the **`Ø42.2 mm` glass press-fit pocket** (with 3 crush-ribs) and the **3 twist-lock bayonet tabs** (flat `6.0 mm` underside).
 2. **Test Both Fits:**
    - Press the `Ø42.0 × 2.1 mm` round glass piece into the pocket—verify snug retention without excessive force.
    - Push the test ring into the ceiling pot light sleeve and twist-lock—verify smooth slot entry and flush seating.

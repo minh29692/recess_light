@@ -22,7 +22,7 @@ All measurements were extracted photogrammetrically from the reference photos (`
 | Total Ring Height / Outer Skirt Depth | **8.5 mm** *(physically remeasured; tab top sits at `8.8 mm`)* |
 | Front Face Wall Thickness | **1.4 mm** *(physically measured)* |
 | Perimeter Vent Slots | **6× @ 60°** (`Ø57.0–59.4 mm`, `1.2 mm` wide, `35°` span) |
-| Twist-Lock Bayonet Tabs | **3× @ 120°** (on solid bridges between slots; `6.3 mm` wide, `0.90 mm` stem, `6.0 → 5.5 mm` CW wedge) |
+| Twist-Lock Bayonet Tabs | **3× @ 120°** (on solid bridges between slots; `6.3 mm` wide, `0.90 mm` stem, flat `6.0 mm` L-foot) |
 
 ## Documentation & Scripts
 
@@ -55,13 +55,13 @@ Download **[output/pot_light_cover.stl](output/pot_light_cover.stl)** (~`8.5 cm�
 | :--- | :--- | :--- |
 | **Material** | **ASA / ABS** *(best)* or **PETG** *(cool LED bulbs only)* | **Do not use PLA** for permanent installation—softens/creeps at 45–60 °C inside ceiling fixtures. |
 | **Build Orientation** | **Front face down (`Z = 0`)** | Cleanest visible ceiling finish; textured PEI sheet matches the original matte texture. |
-| **Nozzle / Layer Height** | `0.4 mm` nozzle / **`0.16 mm`** layer height | Crisp `0.5 mm` bayonet wedge slope and smooth front edge chamfer. |
+| **Nozzle / Layer Height** | `0.4 mm` nozzle / **`0.16 mm`** layer height | Crisp flat bayonet underside and smooth front edge chamfer. |
 | **Walls / Perimeters** | **`4` walls** + **Arachne** wall generator enabled | Ensures the `0.90 mm` bayonet stems print as 2 solid continuous perimeter lines (no weak gap-fill). |
 | **Infill** | `25%` Gyroid | Solid enough for the ring body without wasting print time. |
-| **Supports** | **Tree / Organic (build plate only)** | Supports only the three 90° bayonet L-feet undersides; easy clean breakaway. |
+| **Supports** | **Tree / Organic (build plate only)**, `Top Z distance = 0.20 mm` | Supports only the three flat 90° bayonet L-feet (`< 1 g`); snaps off cleanly with fingernails. |
 | **Cooling / Temp** | `+5 °C` nozzle temp, **reduced part cooling** (20–30% PETG, 0–15% ASA/ABS) | Maximizes Z-axis interlayer adhesion on the vertical bayonet stems. |
 
 ### Post-Processing & Installation
-1. **Remove tree supports** from under the three bayonet L-feet and verify the `6.0 → 5.5 mm` sloped undersides are clean.
+1. **Remove tree supports** from under the three bayonet L-feet and verify the flat `6.0 mm` locking undersides are clean.
 2. **Press-fit the round glass lens (`Ø42.0 × 2.1 mm`)** into the rear circular pocket until seated flat against the front shelf (held by the 3× `120°` crush-ribs).
-3. **Install into ceiling housing:** With the light **switched off and cool**, align the 3 bayonet L-feet with the `7.2 mm` entry cutouts in the black housing ring, push straight up, and **twist clockwise** (looking up at the ceiling) until the self-tightening wedge pulls the cover flush.
+3. **Install into ceiling housing:** With the light **switched off and cool**, align the 3 bayonet L-feet with the `7.2 mm` entry cutouts in the black housing ring, push straight up, and **twist clockwise** (looking up at the ceiling) until locked flush.

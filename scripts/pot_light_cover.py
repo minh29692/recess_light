@@ -35,8 +35,7 @@ TAB_WIDTH = 6.3                  # clears 7.2 mm housing entry slot (0.45 mm/sid
 TAB_STEM_IN_R = 28.65            # Ø57.3 mm (0.15 mm clear of Ø57.0 housing wall)
 TAB_STEM_OUT_R = 29.55           # Ø59.1 mm (0.90 mm thick, fits 1.2 mm locking channel)
 TAB_TIP_R = 31.1                 # Ø62.2 mm (1.55 mm catch overhang, 0.4 mm clear of Ø63.0)
-TAB_H_ENTRY = 6.0                # leading (+Y at 0 deg) underside height above collar
-TAB_H_LOCKED = 5.5               # trailing (-Y at 0 deg) underside height (0.5 mm wedge)
+TAB_H_ENTRY = 6.0                # flat underside height above inner collar (Z = 7.4 mm)
 TAB_FOOT_THICK = 1.4             # flat top at Z = 1.4 + 6.0 + 1.4 = 8.8 mm (+0.3 mm above rim)
 TAB_ROOT_FILLET = 1.2            # inner base gusset below housing face
 
@@ -88,21 +87,21 @@ with BuildPart() as rib_bp:
 crush_rib = rib_bp.part
 
 # Canonical twist-lock bayonet L-tab (centered at 0 deg)
-# Looking up from -Z toward +Z, clockwise locking rotation is +theta (+Y at 0 deg).
-# Leading edge (+Y): Z_under = 7.4 mm (6.0 mm entry); Trailing edge (-Y): Z_under = 6.9 mm (5.5 mm locked).
+# Flat 90 deg L-foot underside at Z = 7.4 mm (6.0 mm above collar) for clean single-layer printing.
 z_top = T_FACE + TAB_H_ENTRY + TAB_FOOT_THICK   # 8.8 mm
-z_lead = T_FACE + TAB_H_ENTRY                   # 7.4 mm
-z_trail = T_FACE + TAB_H_LOCKED                 # 6.9 mm
+z_under = T_FACE + TAB_H_ENTRY                  # 7.4 mm
 hw = TAB_WIDTH / 2.0                            # 3.15 mm
 
 with BuildPart() as tab_bp:
-    # Stem + base anchor + inner root gusset
+    # Single clean L-profile: stem + base anchor + inner root gusset + flat outward L-foot
     with BuildSketch(Plane.XZ):
         with BuildLine():
             Polyline(
                 (TAB_STEM_IN_R - TAB_ROOT_FILLET, 0.0),
                 (TAB_STEM_OUT_R, 0.0),
-                (TAB_STEM_OUT_R, z_top),
+                (TAB_STEM_OUT_R, z_under),
+                (TAB_TIP_R, z_under),
+                (TAB_TIP_R, z_top),
                 (TAB_STEM_IN_R, z_top),
                 (TAB_STEM_IN_R, T_FACE + TAB_ROOT_FILLET),
                 (TAB_STEM_IN_R - TAB_ROOT_FILLET, T_FACE),
@@ -110,31 +109,6 @@ with BuildPart() as tab_bp:
             )
         make_face()
     extrude(amount=hw, both=True)
-
-    # Outward L-foot with 0.5 mm self-tightening wedge (Plane.XZ normal is -Y: offset(-hw) -> +Y leading)
-    with BuildPart(mode=Mode.PRIVATE) as foot_bp:
-        with BuildSketch(Plane.XZ.offset(-hw)):
-            with BuildLine():
-                Polyline(
-                    (TAB_STEM_OUT_R - 0.2, z_lead),
-                    (TAB_TIP_R, z_lead),
-                    (TAB_TIP_R, z_top),
-                    (TAB_STEM_OUT_R - 0.2, z_top),
-                    (TAB_STEM_OUT_R - 0.2, z_lead),
-                )
-            make_face()
-        with BuildSketch(Plane.XZ.offset(hw)):
-            with BuildLine():
-                Polyline(
-                    (TAB_STEM_OUT_R - 0.2, z_trail),
-                    (TAB_TIP_R, z_trail),
-                    (TAB_TIP_R, z_top),
-                    (TAB_STEM_OUT_R - 0.2, z_top),
-                    (TAB_STEM_OUT_R - 0.2, z_trail),
-                )
-            make_face()
-        loft()
-    add(foot_bp.part)
 bayonet_tab = tab_bp.part
 
 # --- Assemble main pot light cover ---

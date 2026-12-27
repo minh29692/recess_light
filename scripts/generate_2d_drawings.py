@@ -37,9 +37,8 @@ TAB_WIDTH = 6.3
 TAB_STEM_IN_R = 28.65            # Ø57.3 (fits inside Ø57.0–59.4 housing locking channel)
 TAB_STEM_OUT_R = 29.55           # Ø59.1 (0.90 mm stem, 0.15 mm clearance per side in 1.2 mm slot)
 TAB_TIP_R = 31.1                 # Ø62.2 (1.55 mm catch overhang, 0.4 mm clear of Ø63.0 entry cutout)
-TAB_H_ENTRY = 6.0                # height above inner collar at leading edge
-TAB_H_LOCKED = 5.5               # height above inner collar at trailing edge (0.5 mm wedge)
-TAB_FOOT_THICK = 1.4             # top at Z = T_FACE + TAB_H_ENTRY + TAB_FOOT_THICK = 8.8 mm
+TAB_H_ENTRY = 6.0                # flat underside height above inner collar (Z = 7.4 mm)
+TAB_FOOT_THICK = 1.4             # flat top at Z = 1.4 + 6.0 + 1.4 = 8.8 mm (+0.3 mm above rim)
 TAB_ROOT_FILLET = 1.2
 
 
@@ -244,19 +243,15 @@ def make_bayonet_wedge():
 
     draw.polygon([bpt(-hw, 0), bpt(hw, 0), bpt(hw, z_top), bpt(-hw, z_top)], fill=(242, 244, 247), outline=(30, 35, 42), width=4)
 
-    foot_pts = [bpt(-hw, TAB_H_ENTRY), bpt(hw, TAB_H_LOCKED), bpt(hw, z_top), bpt(-hw, z_top)]
+    foot_pts = [bpt(-hw, TAB_H_ENTRY), bpt(hw, TAB_H_ENTRY), bpt(hw, z_top), bpt(-hw, z_top)]
     fill_hatched_polygon(img, foot_pts, fill_color=(220, 236, 252), hatch_color=(150, 185, 220), outline=(20, 80, 150), spacing=16)
     draw.text((bpt(-1.65, 6.7)[0], bpt(-1.65, 6.7)[1]), "L-Foot (front face)", fill=(20, 75, 145), font=f_note)
 
-    for xx in range(int(bpt(-hw, TAB_H_ENTRY)[0]), int(bpt(4.8, TAB_H_ENTRY)[0]), 18):
-        draw.line([(xx, bpt(0, TAB_H_ENTRY)[1]), (min(xx + 9, int(bpt(4.8, TAB_H_ENTRY)[0])), bpt(0, TAB_H_ENTRY)[1])], fill=(190, 60, 60), width=3)
-
     draw_dim_h(draw, bpt(-hw, z_top)[0], bpt(hw, z_top)[0], bpt(0, 8.2)[1], bpt(-hw, z_top)[1], bpt(hw, z_top)[1], f"W_tab = {TAB_WIDTH:.1f} mm", f_dim, text_above=True)
-    draw_dim_v(draw, bpt(-hw, TAB_H_ENTRY)[1], bpt(-hw, 0)[1], bpt(-4.6, 0)[0], bpt(-hw, TAB_H_ENTRY)[0], bpt(-hw, 0)[0], f"{TAB_H_ENTRY:.1f} mm\n(entry)", f_dim, text_right=False, text_offset=14)
-    draw_dim_v(draw, bpt(hw, TAB_H_LOCKED)[1], bpt(hw, 0)[1], bpt(4.6, 0)[0], bpt(hw, TAB_H_LOCKED)[0], bpt(hw, 0)[0], f"{TAB_H_LOCKED:.1f} mm\n(locked)", f_dim, text_right=True, text_offset=14)
+    draw_dim_v(draw, bpt(-hw, TAB_H_ENTRY)[1], bpt(-hw, 0)[1], bpt(-4.6, 0)[0], bpt(-hw, TAB_H_ENTRY)[0], bpt(-hw, 0)[0], f"H_tab = {TAB_H_ENTRY:.1f} mm\n(flat underside)", f_dim, text_right=False, text_offset=14)
     draw_dim_v(draw, bpt(-hw, z_top)[1], bpt(-hw, TAB_H_ENTRY)[1], bpt(-4.6, 0)[0], bpt(-hw, z_top)[0], bpt(-hw, TAB_H_ENTRY)[0], f"{TAB_FOOT_THICK:.1f} mm", f_note, text_right=False, text_offset=14)
 
-    draw.text((bpt(4.9, 6.55)[0], bpt(4.9, 6.55)[1]), f"{TAB_H_ENTRY-TAB_H_LOCKED:.1f} mm self-tightening\nwedge (pulls flush)", fill=(190, 50, 50), font=f_note)
+    draw.text((bpt(3.8, 6.55)[0], bpt(3.8, 6.55)[1]), "Flat 90° underside\n(clean single-layer print\non tree support)", fill=(20, 80, 150), font=f_note)
     draw_arrow(draw, bpt(2.4, 4.1), bpt(-2.4, 4.1), color=(20, 130, 70), width=5, head_len=18, head_w=8, both=False)
     draw.text((bpt(-2.5, 3.65)[0], bpt(-2.5, 3.65)[1]), "Twist CLOCKWISE to lock", fill=(20, 130, 70), font=f_dim)
 
