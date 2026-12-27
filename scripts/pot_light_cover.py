@@ -172,3 +172,12 @@ with BuildPart() as bp:
         add(Rot(0, 0, 30.0 + k * 120.0) * bayonet_tab, mode=Mode.ADD)
 
 result = bp.part
+
+if __name__ == "__main__":
+    from pathlib import Path
+
+    out_dir = Path(__file__).resolve().parent.parent / "output"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    export_stl(result, str(out_dir / "pot_light_cover.stl"), tolerance=0.03)
+    export_step(result, str(out_dir / "pot_light_cover.step"))
+    print(f"Exported STL and STEP to {out_dir}")

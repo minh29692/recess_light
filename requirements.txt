@@ -1,0 +1,6 @@
+# 2D engineering drawings (scripts/generate_2d_drawings.py)
+Pillow>=10.0.0
+
+# 3D parametric CAD & STL/STEP export (scripts/pot_light_cover.py)
+build123d==0.12.0
+cadquery-ocp==7.9.3.1.1

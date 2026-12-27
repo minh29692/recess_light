@@ -29,6 +29,22 @@ All measurements were extracted photogrammetrically from the reference photos (`
 - **[MEASUREMENT.md](MEASUREMENT.md)** — Full photogrammetric calibration, parallax analysis, master dimension table (mm), broken-tab inspection, and manual caliper measurements.
 - **[DESIGN.md](DESIGN.md)** — Failure analysis, parametric CAD specification, 2D engineering drawings, FDM-friendly bayonet & glass-pocket design, heat-resistant filament selection, print settings, and fit-test workflow.
 - **[scripts/generate_2d_drawings.py](scripts/generate_2d_drawings.py)** — Parametric Python (`Pillow`) script that regenerates all four to-scale 2D engineering drawings in `asset/`.
+- **[scripts/pot_light_cover.py](scripts/pot_light_cover.py)** — Parametric `build123d` CAD script that generates [output/pot_light_cover.stl](output/pot_light_cover.stl) and [output/pot_light_cover.step](output/pot_light_cover.step).
+- **[requirements.txt](requirements.txt)** — Python dependencies for regenerating the 2D drawings and 3D CAD exports.
+
+## Regenerating Drawings & 3D Models
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Regenerate 2D engineering drawings in asset/
+python3 scripts/generate_2d_drawings.py
+
+# Regenerate 3D STL & STEP models in output/
+python3 scripts/pot_light_cover.py
+```
 
 ## Recommended Workflow
 
