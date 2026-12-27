@@ -22,7 +22,7 @@ All measurements were extracted photogrammetrically from the reference photos (`
 | Total Ring Height / Outer Skirt Depth | **8.5 mm** *(physically remeasured; tab top sits at `8.8 mm`)* |
 | Front Face Wall Thickness | **1.4 mm** *(physically measured)* |
 | Perimeter Vent Slots | **6× @ 60°** (`Ø57.0–59.4 mm`, `1.2 mm` wide, `35°` span) |
-| Twist-Lock Bayonet Tabs | **3× @ 120°** (on solid bridges between slots; `6.3 mm` wide, `0.90 mm` stem, flat `6.0 mm` L-foot) |
+| Twist-Lock Bayonet Tabs | **3× @ 120°** (on solid bridges between slots; `6.3 mm` wide, `0.90 mm` stem, flat `6.6 mm` L-foot, `0.8 mm` thick) |
 
 ## Documentation & Scripts
 
@@ -62,6 +62,6 @@ Download **[output/pot_light_cover.stl](output/pot_light_cover.stl)** (~`8.5 cm�
 | **Cooling / Temp** | `+5 °C` nozzle temp, **reduced part cooling** (20–30% PETG, 0–15% ASA/ABS) | Maximizes Z-axis interlayer adhesion on the vertical bayonet stems. |
 
 ### Post-Processing & Installation
-1. **Remove supports** from under the three bayonet L-feet and verify the flat `6.0 mm` locking undersides are clean.
+1. **Remove supports** from under the three bayonet L-feet and verify the flat `6.6 mm` locking undersides are clean.
 2. **Press-fit the round glass lens (`Ø42.0 × 2.1 mm`)** into the rear circular pocket until seated flat against the front shelf (held by the 3× `120°` crush-ribs).
 3. **Install into ceiling housing:** With the light **switched off and cool**, align the 3 bayonet L-feet with the `7.2 mm` entry cutouts in the black housing ring, push straight up, and **twist clockwise** (looking up at the ceiling) until locked flush.

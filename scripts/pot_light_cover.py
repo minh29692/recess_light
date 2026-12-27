@@ -35,8 +35,8 @@ TAB_WIDTH = 6.3                  # clears 7.2 mm housing entry slot (0.45 mm/sid
 TAB_STEM_IN_R = 28.65            # Ø57.3 mm (0.15 mm clear of Ø57.0 housing wall)
 TAB_STEM_OUT_R = 29.55           # Ø59.1 mm (0.90 mm thick, fits 1.2 mm locking channel)
 TAB_TIP_R = 31.1                 # Ø62.2 mm (1.55 mm catch overhang, 0.4 mm clear of Ø63.0)
-TAB_H_ENTRY = 6.0                # flat underside height above inner collar (Z = 7.4 mm)
-TAB_FOOT_THICK = 1.4             # flat top at Z = 1.4 + 6.0 + 1.4 = 8.8 mm (+0.3 mm above rim)
+TAB_H_ENTRY = 6.6                # flat underside height above inner collar (Z = 8.0 mm)
+TAB_FOOT_THICK = 0.8             # flat top at Z = 1.4 + 6.6 + 0.8 = 8.8 mm (+0.3 mm above rim)
 TAB_ROOT_FILLET = 1.2            # inner base gusset below housing face
 
 # --- Build canonical feature solids outside/in Mode.PRIVATE for exact polar arrays ---
@@ -87,9 +87,9 @@ with BuildPart() as rib_bp:
 crush_rib = rib_bp.part
 
 # Canonical twist-lock bayonet L-tab (centered at 0 deg)
-# Flat 90 deg L-foot underside at Z = 7.4 mm (6.0 mm above collar) for clean single-layer printing.
+# Flat 90 deg L-foot underside at Z = 8.0 mm (6.6 mm above collar) for clean single-layer printing.
 z_top = T_FACE + TAB_H_ENTRY + TAB_FOOT_THICK   # 8.8 mm
-z_under = T_FACE + TAB_H_ENTRY                  # 7.4 mm
+z_under = T_FACE + TAB_H_ENTRY                  # 8.0 mm
 hw = TAB_WIDTH / 2.0                            # 3.15 mm
 
 with BuildPart() as tab_bp:

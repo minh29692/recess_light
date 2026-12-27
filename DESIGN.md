@@ -38,11 +38,32 @@ All features are concentric about the Z-axis (`X = 0, Y = 0`), with `Z = 0` at t
 | Bayonet tab root pitch diameter | `D_tab_root` | `57.3 mm` | Inner wall (`R = 28.65 mm`) clears `Ø57.0 mm` housing slot inner wall by `0.15 mm` |
 | Bayonet tab tangential width | `W_tab` | `6.3 mm` | Housing entry cutout is `7.2 mm` wide (`0.45 mm` clearance/side — do not widen) |
 | Bayonet stem radial thickness | `t_tab_stem` | `0.90 mm` | **Constrained by `1.2 mm` housing locking channel** (`Ø57.0–59.4 mm`); prints as 2 solid 0.45 mm walls (+ `1.2 mm` base fillet below housing face) |
-| Bayonet tab height (above inner collar) | `H_tab` | `6.0 mm` | Flat 90° underside (`Z = 7.4 mm`) for clean single-layer printing and twist-lock seating |
+| Bayonet tab height (above inner collar) | `H_tab` | `6.6 mm` | Flat 90° underside (`Z = 8.0 mm`) for clean single-layer printing and twist-lock seating |
 | Bayonet L-hook total outer depth | `D_hook_total` | `2.45 mm` | Stem inner `R = 28.65 mm` to L-foot tip `R = 31.1 mm` (`Ø62.2 mm` tip circle, `0.4 mm` clear of `Ø63.0 mm` entry slot) |
-| Bayonet L-hook foot thickness | `t_hook` | `1.4 mm` | Flat 90° underside for positive twist-lock engagement (requires light support) |
+| Bayonet L-hook foot thickness | `t_hook` | `0.8 mm` | Flat 90° underside for positive twist-lock engagement (requires light support) |
 
-### 2.2 2D Engineering Drawings
+### 2.2 Critical Parameter Comparison (Design vs. Original)
+
+The table below compares each functional parameter in the 3D-printable replacement against the original part measurements from [MEASUREMENT.md](MEASUREMENT.md), highlighting where dimensions are matched verbatim versus intentionally adjusted for FDM strength or printability.
+
+| Critical Parameter | Original Measured | Replacement Design | Delta | Rationale |
+| :--- | :---: | :---: | :---: | :--- |
+| **Outer Diameter (`OD`)** | `72.20 mm` *(±0.3)* | **`72.2 mm`** | `0.0 mm` | Exact match to cover the ceiling drywall cutout. |
+| **Outer Rim Skirt ID / Wall (`t_rim`)** | `~67.4 mm` / `2.4 mm` | **`67.4 mm` / `2.4 mm`** | `0.0 mm` | Exact match; leaves `0.9 mm`/side radial clearance over the `Ø65.6 mm` housing flange. |
+| **Total Ring Height (`H_total`)** | `8.5 mm` *(physical)* | **`8.5 mm`** | `0.0 mm` | Exact match for flush ceiling skirt depth. |
+| **Front Face Thickness (`t_face`)** | `1.4 mm` *(physical)* | **`1.4 mm`** | `0.0 mm` | Exact match to original front wall thickness. |
+| **Inner Aperture (`ID`)** | `38.66 mm` *(±0.3)* | **`38.7 mm`** | `0.0 mm` | Exact match; provides a `1.65 mm` annular front shelf for the glass lens. |
+| **Glass Lens Retention** | `Ø42.0 × 2.1 mm` lens *(physical)* | **`Ø42.2 × 2.5 mm` pocket + 3 crush-ribs (`Ø41.85 mm` grip)** | *FDM upgrade* | Adds a `0.4 mm` protective rear lip and 3-point compliant press-fit to absorb FDM tolerance. |
+| **Perimeter Vent Slots** | `6× @ 60°`, `Ø57.0–59.4 mm` (`1.2 mm` wide, `35°`) | **`6× @ 60°`, `Ø57.0–59.4 mm` (`1.2 mm` wide, `35°`)** | `0.0 mm` | Exact match to preserve convection airflow around the bulb. |
+| **Bayonet Tab Placement** | `3× @ 120°`, centered on alternating vent slots | **`3× @ 120°`, rotated `30°` onto solid bridges** | `+30°` | Original placement was an injection-mold shut-off necessity; shifting onto solid bridges strengthens the tab base and keeps all 6 vent slots open (housing is 3-fold symmetric). |
+| **Bayonet Tab Width (`W_tab`)** | `6.3 mm` *(`6.14–6.44 mm`)* | **`6.3 mm`** | `0.0 mm` | Exact match; preserves `0.45 mm`/side clearance in the `7.2 mm` housing entry cutout. |
+| **Bayonet Stem Thickness (`t_tab_stem`)** | `~0.7 mm` *(`0.6–0.8 mm`)* | **`0.90 mm`** | **`+0.20 mm`** | Reinforced (~1.65× stiffer) to print as 2 solid `0.45 mm` FDM walls while still clearing the `1.2 mm` housing locking channel by `0.15 mm`/side. |
+| **Bayonet Root Transition** | Sharp molded root at slot edge | **`1.2 mm` inner base fillet (`Z = 1.4 → 2.6 mm`)** | *FDM upgrade* | Eliminates the sharp stress concentration where all 3 original tabs sheared off; stays below the housing face. |
+| **Bayonet Underside Height (`H_tab`)** | `~6.0 mm` *(reconstructed ±0.5 mm)* | **`6.6 mm`** *(`Z = 8.0 mm`)* | **`+0.6 mm`** | Set so the `0.8 mm` hook top sits at `Z = 8.8 mm` (`+0.3 mm` above the `8.5 mm` rim, matching the original overhang above the skirt). |
+| **Bayonet Hook Thickness (`t_hook`)** | `~0.75 mm` *(`0.6–0.8 mm`)* | **`0.8 mm`** | `+0.05 mm` | Near-exact match to original hook thickness; slices cleanly as 5 layers at `0.16 mm`. |
+| **Bayonet L-Hook Depth / Catch Lip** | `2.30 mm` depth / `~1.6 mm` overhang | **`2.45 mm` depth / `1.55 mm` overhang** | `+0.15 mm` depth | Preserves the `~1.6 mm` locking catch lip with the thicker `0.90 mm` stem while keeping `0.4 mm` tip clearance inside the `Ø63.0 mm` entry cutout. |
+
+### 2.3 2D Engineering Drawings
 
 **1. Section A–A: Diametral Cross-Section (`design_cross_section.png`)**
 
@@ -54,7 +75,7 @@ All features are concentric about the Z-axis (`X = 0, Y = 0`), with `Z = 0` at t
 
 ![Detail B bayonet L-foot tangential view](asset/design_bayonet_wedge.png)
 
-*Tangential view of the `6.3 mm` wide L-foot showing the flat `6.0 mm` underside (`1.4 mm` foot thickness) for clean single-layer printing on tree supports.*
+*Tangential view of the `6.3 mm` wide L-foot showing the flat `6.6 mm` underside (`0.8 mm` foot thickness) for clean single-layer printing on supports.*
 
 **3. Detail C: Glass Press-Fit Pocket & 3× Crush-Ribs (`design_glass_pocket.png`)**
 
@@ -85,7 +106,7 @@ Because the cover uses a **twist-lock / bayonet** mechanism (push in, rotate sli
    - Therefore, the upper stem that slides through the locking channel must stay at **`0.90 mm` radial thickness** (`R = 28.65–29.55 mm`, leaving `0.15 mm` clearance per side and printing as 2 solid 0.45 mm FDM perimeter walls — ~30% thicker / ~1.65× stronger in bending than the `0.7 mm` original), and tangential width must remain **`6.3 mm`** (`0.45 mm` clearance per side).
    - Add a **`1.2 mm` inner root fillet** at the collar base (`Z = 1.4 → 2.6 mm`, which stays *below* the housing locking channel) to eliminate the sharp stress concentration where the original tabs snapped.
    - Keep the **outer L-foot tip at `Ø62.2 mm`** (`R = 31.1 mm`, `1.55 mm` catch overhang, `0.4 mm` radial clearance inside the `Ø63.0 mm` entry cutout).
-   - **Flat 90° Bayonet Underside (`6.0 mm`):** Keep the L-foot underside completely flat at `6.0 mm` above the inner collar (`Z = 7.4 mm`) so it prints on a single horizontal layer over tree supports with clean breakaway and avoids extra axial wedging tension on the `0.90 mm` stem during clockwise twist-lock installation.
+   - **Flat 90° Bayonet Underside (`6.6 mm`):** Keep the L-foot underside completely flat at `6.6 mm` above the inner collar (`Z = 8.0 mm`) so it prints on a single horizontal layer over supports with clean breakaway and avoids extra axial wedging tension on the `0.90 mm` stem during clockwise twist-lock installation.
 2. **Slicer Strength Tuning (Z-Axis Layer Adhesion):**
    - Print with **4–5 walls/perimeters** so the bayonet stems are 100% solid plastic.
    - Print `+5 °C` warmer within filament spec and reduce part cooling (20–30% for PETG, 0–15% for ASA/ABS) to maximize interlayer bond strength against twist torque.
@@ -126,7 +147,7 @@ Because the cover uses a **twist-lock / bayonet** mechanism (push in, rotate sli
 
 Before printing the full `8.5 mm` trim ring in final heat-resistant filament:
 
-1. **Print a Bayonet & Glass-Pocket Test Ring (~15 min, PLA is fine):** Export a thin (`2.5 mm` base) test ring containing the **`Ø42.2 mm` glass press-fit pocket** (with 3 crush-ribs) and the **3 twist-lock bayonet tabs** (flat `6.0 mm` underside).
+1. **Print a Bayonet & Glass-Pocket Test Ring (~15 min, PLA is fine):** Export a thin (`2.5 mm` base) test ring containing the **`Ø42.2 mm` glass press-fit pocket** (with 3 crush-ribs) and the **3 twist-lock bayonet tabs** (flat `6.6 mm` underside).
 2. **Test Both Fits:**
    - Press the `Ø42.0 × 2.1 mm` round glass piece into the pocket—verify snug retention without excessive force.
    - Push the test ring into the ceiling pot light sleeve and twist-lock—verify smooth slot entry and flush seating.
