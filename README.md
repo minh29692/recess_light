@@ -19,10 +19,10 @@ All measurements were extracted photogrammetrically from the reference photos (`
 | Outer Diameter (OD) | **72.2 mm** |
 | Inner Light Aperture (ID) | **38.7 mm** |
 | Round Glass Lens (Press-Fit Pocket) | **Ø42.0 mm × 2.1 mm** *(physically measured)* |
-| Total Ring Height / Outer Skirt Depth | **8.5 mm** *(physically remeasured; tab top sits at `8.8 mm`)* |
+| Total Ring Height / Outer Skirt Depth | **8.5 mm** *(physically remeasured; tab tip at `8.8 mm`, root taper `9.1 mm`)* |
 | Front Face Wall Thickness | **1.4 mm** *(physically measured)* |
 | Perimeter Vent Slots | **6× @ 60°** (`Ø57.0–59.4 mm`, `1.2 mm` wide, `35°` span) |
-| Twist-Lock Bayonet Tabs | **3× @ 120°** (on solid bridges between slots; `6.3 mm` wide, `0.90 mm` stem, flat `6.6 mm` L-foot, `0.8 mm` thick) |
+| Twist-Lock Bayonet Tabs | **3× @ 120°** (curved cylindrical arc on solid bridges; `6.3 mm` wide, `0.90 mm` stem, 4-sided base gussets, flat `6.6 mm` underside, `0.8 → 1.1 mm` tapered L-foot) |
 
 ## Documentation & Scripts
 

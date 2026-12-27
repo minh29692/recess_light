@@ -37,10 +37,10 @@ All features are concentric about the Z-axis (`X = 0, Y = 0`), with `Z = 0` at t
 | Bayonet tab count | `N_tabs` | `3` | 120° polar array, rotated 30° onto the **solid bridges** between vent slots (keeps all 6 slots 100% open) |
 | Bayonet tab root pitch diameter | `D_tab_root` | `57.3 mm` | Inner wall (`R = 28.65 mm`) clears `Ø57.0 mm` housing slot inner wall by `0.15 mm` |
 | Bayonet tab tangential width | `W_tab` | `6.3 mm` | Housing entry cutout is `7.2 mm` wide (`0.45 mm` clearance/side — do not widen) |
-| Bayonet stem radial thickness | `t_tab_stem` | `0.90 mm` | **Constrained by `1.2 mm` housing locking channel** (`Ø57.0–59.4 mm`); prints as 2 solid 0.45 mm walls (+ `1.2 mm` base fillet below housing face) |
-| Bayonet tab height (above inner collar) | `H_tab` | `6.6 mm` | Flat 90° underside (`Z = 8.0 mm`) for clean single-layer printing and twist-lock seating |
+| Bayonet stem radial thickness | `t_tab_stem` | `0.90 mm` | **Curved cylindrical arc** (`11.83°` span, prevents flat-chord corner binding in `1.2 mm` locking channel) + 4-sided base gussets (`1.2 mm` inner, `0.8 mm` outer, `0.8 × 1.0 mm` tangential sides) |
+| Bayonet tab height (above inner collar) | `H_tab` | `6.6 mm` | Flat 90° underside (`Z = 8.0 mm`) with `0.15 mm` root bevel (`R = 29.55 → 29.70 mm`, clears `Ø59.4 mm` ledge) |
 | Bayonet L-hook total outer depth | `D_hook_total` | `2.45 mm` | Stem inner `R = 28.65 mm` to L-foot tip `R = 31.1 mm` (`Ø62.2 mm` tip circle, `0.4 mm` clear of `Ø63.0 mm` entry slot) |
-| Bayonet L-hook foot thickness | `t_hook` | `0.8 mm` | Flat 90° underside for positive twist-lock engagement (requires light support) |
+| Bayonet L-hook foot thickness | `t_hook` | `0.8 mm` tip → `1.1 mm` root | Top-tapered cantilever (`Z = 8.8 mm` tip, `Z = 9.1 mm` root) for ~1.9× bending strength while keeping the tip sleek and underside flat |
 
 ### 2.2 Critical Parameter Comparison (Design vs. Original)
 
@@ -56,11 +56,11 @@ The table below compares each functional parameter in the 3D-printable replaceme
 | **Glass Lens Retention** | `Ø42.0 × 2.1 mm` lens *(physical)* | **`Ø42.2 × 2.5 mm` pocket + 3 crush-ribs (`Ø41.85 mm` grip)** | *FDM upgrade* | Adds a `0.4 mm` protective rear lip and 3-point compliant press-fit to absorb FDM tolerance. |
 | **Perimeter Vent Slots** | `6× @ 60°`, `Ø57.0–59.4 mm` (`1.2 mm` wide, `35°`) | **`6× @ 60°`, `Ø57.0–59.4 mm` (`1.2 mm` wide, `35°`)** | `0.0 mm` | Exact match to preserve convection airflow around the bulb. |
 | **Bayonet Tab Placement** | `3× @ 120°`, centered on alternating vent slots | **`3× @ 120°`, rotated `30°` onto solid bridges** | `+30°` | Original placement was an injection-mold shut-off necessity; shifting onto solid bridges strengthens the tab base and keeps all 6 vent slots open (housing is 3-fold symmetric). |
-| **Bayonet Tab Width (`W_tab`)** | `6.3 mm` *(`6.14–6.44 mm`)* | **`6.3 mm`** | `0.0 mm` | Exact match; preserves `0.45 mm`/side clearance in the `7.2 mm` housing entry cutout. |
+| **Bayonet Tab Shape & Width (`W_tab`)** | `6.3 mm` *(`6.14–6.44 mm`)* | **`6.3 mm` curved cylindrical arc (`11.83°`)** | *Curved arc* | Eliminates flat-chord corner binding against the `Ø59.4 mm` locking channel and increases shell stiffness; keeps `0.45 mm`/side entry clearance. |
 | **Bayonet Stem Thickness (`t_tab_stem`)** | `~0.7 mm` *(`0.6–0.8 mm`)* | **`0.90 mm`** | **`+0.20 mm`** | Reinforced (~1.65× stiffer) to print as 2 solid `0.45 mm` FDM walls while still clearing the `1.2 mm` housing locking channel by `0.15 mm`/side. |
-| **Bayonet Root Transition** | Sharp molded root at slot edge | **`1.2 mm` inner base fillet (`Z = 1.4 → 2.6 mm`)** | *FDM upgrade* | Eliminates the sharp stress concentration where all 3 original tabs sheared off; stays below the housing face. |
-| **Bayonet Underside Height (`H_tab`)** | `~6.0 mm` *(reconstructed ±0.5 mm)* | **`6.6 mm`** *(`Z = 8.0 mm`)* | **`+0.6 mm`** | Set so the `0.8 mm` hook top sits at `Z = 8.8 mm` (`+0.3 mm` above the `8.5 mm` rim, matching the original overhang above the skirt). |
-| **Bayonet Hook Thickness (`t_hook`)** | `~0.75 mm` *(`0.6–0.8 mm`)* | **`0.8 mm`** | `+0.05 mm` | Near-exact match to original hook thickness; slices cleanly as 5 layers at `0.16 mm`. |
+| **Bayonet Root Transition** | Sharp molded root at slot edge | **4-sided base gussets (`1.2 mm` in, `0.8 mm` out, `0.8 × 1.0 mm` sides)** | *FDM upgrade* | Self-supporting (~45°) gussets below the housing face reinforce against both radial bending and clockwise twist-lock torque. |
+| **Bayonet Underside Height (`H_tab`)** | `~6.0 mm` *(reconstructed ±0.5 mm)* | **`6.6 mm`** *(`Z = 8.0 mm`, `+0.15 mm` root bevel)* | **`+0.6 mm`** | Positions the hook above the `8.5 mm` rim (`Z = 8.8 mm` tip) while breaking the 90° notch stress riser at the stem junction. |
+| **Bayonet Hook Thickness (`t_hook`)** | `~0.75 mm` *(`0.6–0.8 mm`)* | **`0.8 mm` tip → `1.1 mm` root** | `+0.05–0.35 mm` | Sleek `0.8 mm` outer tip with a top-only taper (`+0.3 mm` at root) that roughly doubles cantilever bending strength with zero extra support needed. |
 | **Bayonet L-Hook Depth / Catch Lip** | `2.30 mm` depth / `~1.6 mm` overhang | **`2.45 mm` depth / `1.55 mm` overhang** | `+0.15 mm` depth | Preserves the `~1.6 mm` locking catch lip with the thicker `0.90 mm` stem while keeping `0.4 mm` tip clearance inside the `Ø63.0 mm` entry cutout. |
 
 ### 2.3 2D Engineering Drawings

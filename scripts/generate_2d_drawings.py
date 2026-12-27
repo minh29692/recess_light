@@ -174,11 +174,14 @@ def make_cross_section():
     ]
     fill_hatched_polygon(img, left_poly)
 
+    z_tab_root_top = z_tab_under + 1.1
     right_inner_poly = [
         pt(r_id, 0.0), pt(r_sin, 0.0), pt(r_sin, T_FACE),
-        pt(TAB_STEM_OUT_R, T_FACE), pt(TAB_STEM_OUT_R, z_tab_under),
+        pt(TAB_STEM_OUT_R + 0.8, T_FACE), pt(TAB_STEM_OUT_R, T_FACE + 0.8),
+        pt(TAB_STEM_OUT_R, z_tab_under - 0.15), pt(TAB_STEM_OUT_R + 0.15, z_tab_under),
         pt(TAB_TIP_R, z_tab_under), pt(TAB_TIP_R, z_tab_top),
-        pt(TAB_STEM_IN_R, z_tab_top), pt(TAB_STEM_IN_R, T_FACE + TAB_ROOT_FILLET),
+        pt(TAB_STEM_OUT_R, z_tab_root_top), pt(TAB_STEM_IN_R, z_tab_root_top),
+        pt(TAB_STEM_IN_R, T_FACE + TAB_ROOT_FILLET),
         pt(TAB_STEM_IN_R - TAB_ROOT_FILLET, T_FACE),
         pt(r_pout, T_FACE), pt(r_pout, z_pocket_top), pt(r_pin, z_pocket_top),
         pt(r_pin, T_FACE), pt(r_id, T_FACE),
@@ -204,16 +207,16 @@ def make_cross_section():
     draw_dim_v(draw, y0 - T_FACE * s, y0, pt(-38.0, 0)[0], pt(-r_od, T_FACE)[0], pt(-r_od, 0)[0], f"{T_FACE:.1f}", f_note, text_right=False, text_offset=8)
 
     draw_dim_v(draw, y0 - z_tab_under * s, y0 - T_FACE * s, pt(40.0, 0)[0], pt(TAB_TIP_R, z_tab_under)[0], pt(TAB_STEM_OUT_R, T_FACE)[0], f"H_tab = {TAB_H_ENTRY:.1f} mm", f_dim, text_right=True, text_offset=12)
-    draw_dim_v(draw, y0 - z_tab_top * s, y0 - z_tab_under * s, pt(40.0, 0)[0], pt(TAB_TIP_R, z_tab_top)[0], pt(TAB_TIP_R, z_tab_under)[0], f"{TAB_FOOT_THICK:.1f} mm foot (Z={z_tab_top:.1f})", f_note, text_right=True, text_offset=12)
+    draw_dim_v(draw, y0 - z_tab_top * s, y0 - z_tab_under * s, pt(40.0, 0)[0], pt(TAB_TIP_R, z_tab_top)[0], pt(TAB_TIP_R, z_tab_under)[0], f"{TAB_FOOT_THICK:.1f}→1.1 mm foot", f_note, text_right=True, text_offset=12)
 
     draw_arrow(draw, (pt(29.1, -1.6)[0] + 90, pt(29.1, -1.6)[1]), pt(29.1, 0.2), color=(180, 70, 20), width=3, both=False)
     draw.text((pt(29.1, -1.6)[0] + 98, pt(29.1, -1.6)[1] - 14), f"Vent Slot ({(SLOT_OD-SLOT_ID)/2:.1f} mm wide, 6× @ 60°)", fill=(180, 70, 20), font=f_note)
 
     draw_arrow(draw, (pt(22.5, 8.0)[0], pt(22.5, 8.0)[1]), pt(27.6, 5.4), color=(20, 120, 70), width=3, both=False)
-    draw.text((pt(12.5, 9.5)[0], pt(12.5, 9.5)[1]), f"{TAB_STEM_OUT_R-TAB_STEM_IN_R:.2f} mm stem (fits 1.2 mm slot)\n+ {TAB_ROOT_FILLET:.1f} mm base root fillet", fill=(20, 120, 70), font=f_note)
+    draw.text((pt(12.5, 9.5)[0], pt(12.5, 9.5)[1]), f"{TAB_STEM_OUT_R-TAB_STEM_IN_R:.2f} mm curved stem\n+ 4-sided base gussets", fill=(20, 120, 70), font=f_note)
 
-    draw_arrow(draw, (pt(32.5, 11.2)[0], pt(32.5, 11.2)[1]), pt(30.2, z_tab_top), color=(20, 90, 170), width=3, both=False)
-    rim_rel = f"+{protrusion:.1f} mm above rim" if protrusion >= 0 else f"{abs(protrusion):.1f} mm below rim"
+    draw_arrow(draw, (pt(32.5, 11.2)[0], pt(32.5, 11.2)[1]), pt(30.2, z_tab_root_top), color=(20, 90, 170), width=3, both=False)
+    rim_rel = f"+{protrusion:.1f} mm tip / +0.6 mm root" if protrusion >= 0 else f"{abs(protrusion):.1f} mm below rim"
     draw.text((pt(33.0, 11.8)[0], pt(33.0, 11.8)[1]), f"{TAB_TIP_R-TAB_STEM_OUT_R:.1f} mm catch overhang\n({rim_rel})", fill=(20, 90, 170), font=f_note)
 
     draw_arrow(draw, (pt(-28.5, 11.0)[0], pt(-28.5, 11.0)[1]), pt(-34.9, H_TOTAL), color=(70, 70, 70), width=3, both=False)
