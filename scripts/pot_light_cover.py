@@ -12,13 +12,13 @@ H_TOTAL = 8.5
 T_FACE = 1.4
 ID = 38.7                        # 1.65 mm front support shelf for Ø42.0 mm glass
 
-# Glass Press-Fit Pocket (holds Ø42.0 x 2.1 mm round glass lens)
-POCKET_ID = 42.2
+# Glass Press-Fit Pocket (holds Ø42.0 x 2.1 mm round glass lens with FDM clearance)
+POCKET_ID = 42.5
 POCKET_DEPTH = 2.5
 POCKET_WALL = 2.0
-POCKET_OD = POCKET_ID + 2 * POCKET_WALL  # 46.2 mm
+POCKET_OD = POCKET_ID + 2 * POCKET_WALL  # 46.5 mm
 RIB_COUNT = 3                    # 3x @ 120 deg kinematic press-fit centering
-RIB_PROTRUSION = 0.175           # Ø41.85 mm effective grip circle
+RIB_PROTRUSION = 0.175           # Ø42.15 mm effective grip circle (snug after ~0.2 mm FDM bore shrinkage)
 RIB_WIDTH = 0.8
 
 # Perimeter Vent Slots (6x @ 60 deg)
@@ -34,13 +34,14 @@ TAB_COUNT = 3
 TAB_WIDTH = 6.3                  # clears 7.2 mm housing entry slot (0.45 mm/side at R = 30.5 mm)
 TAB_ARC_DEG = math.degrees(TAB_WIDTH / 30.5)  # ~11.83 deg cylindrical arc (prevents flat-chord corner binding)
 TAB_STEM_IN_R = 28.65            # Ø57.3 mm (0.15 mm clear of Ø57.0 housing wall)
-TAB_STEM_OUT_R = 29.55           # Ø59.1 mm (0.90 mm thick, fits 1.2 mm locking channel)
+TAB_STEM_OUT_R = 29.55           # Ø59.1 mm (0.90 mm upper neck, fits 1.2 mm locking channel)
 TAB_TIP_R = 31.1                 # Ø62.2 mm (1.55 mm catch overhang, 0.4 mm clear of Ø63.0)
 TAB_H_ENTRY = 6.6                # flat underside height above inner collar (Z = 8.0 mm)
 TAB_FOOT_THICK = 0.8             # outer tip thickness: Z = 1.4 + 6.6 + 0.8 = 8.8 mm (+0.3 mm above rim)
 TAB_FOOT_ROOT_THICK = 1.1        # top taper at stem root (Z = 9.1 mm) for ~1.9x cantilever bending strength
 TAB_UNDER_CHAMFER = 0.15         # small underside corner bevel (R = 29.55 -> 29.70, clears Ø59.4 ledge)
-TAB_ROOT_FILLET = 1.2            # inner base gusset below housing face (Z = 1.4 -> 2.6 mm)
+TAB_ROOT_FILLET = 1.2            # inner buttress offset (2.10 mm total lower stem thickness, Z = 1.4 -> 4.8 mm)
+TAB_BUTTRESS_Z = 4.8             # top of thick lower pedestal; 45 deg taper finishes at Z = 6.0 mm (2.0 mm upper neck)
 TAB_OUTER_FILLET = 0.8           # outer base gusset below housing face (Z = 1.4 -> 2.2 mm)
 TAB_SIDE_GUSSET_W = 0.8          # tangential base gusset width per side (resists twist-lock torque)
 TAB_SIDE_GUSSET_H = 1.0          # tangential base gusset height (Z = 1.4 -> 2.4 mm)
@@ -136,8 +137,8 @@ with BuildPart() as tab_bp:
                 (TAB_TIP_R, z_tip_top),
                 (TAB_STEM_OUT_R, z_root_top),
                 (TAB_STEM_IN_R, z_root_top),
-                (TAB_STEM_IN_R, T_FACE + TAB_ROOT_FILLET),
-                (TAB_STEM_IN_R - TAB_ROOT_FILLET, T_FACE),
+                (TAB_STEM_IN_R, TAB_BUTTRESS_Z + TAB_ROOT_FILLET),
+                (TAB_STEM_IN_R - TAB_ROOT_FILLET, TAB_BUTTRESS_Z),
                 (TAB_STEM_IN_R - TAB_ROOT_FILLET, 0.0),
             )
         make_face()

@@ -24,10 +24,10 @@ ID = 38.7
 
 GLASS_OD = 42.0
 GLASS_THICK = 2.1
-POCKET_ID = 42.2
+POCKET_ID = 42.5
 POCKET_DEPTH = 2.5
 POCKET_WALL = 2.0
-POCKET_OD = POCKET_ID + 2 * POCKET_WALL  # 46.2
+POCKET_OD = POCKET_ID + 2 * POCKET_WALL  # 46.5
 
 SLOT_ID = 57.0
 SLOT_OD = 59.4
@@ -35,11 +35,12 @@ SLOT_SPAN_DEG = 35.0
 
 TAB_WIDTH = 6.3
 TAB_STEM_IN_R = 28.65            # Ø57.3 (fits inside Ø57.0–59.4 housing locking channel)
-TAB_STEM_OUT_R = 29.55           # Ø59.1 (0.90 mm stem, 0.15 mm clearance per side in 1.2 mm slot)
+TAB_STEM_OUT_R = 29.55           # Ø59.1 (0.90 mm upper neck, 0.15 mm clearance per side in 1.2 mm slot)
 TAB_TIP_R = 31.1                 # Ø62.2 (1.55 mm catch overhang, 0.4 mm clear of Ø63.0 entry cutout)
 TAB_H_ENTRY = 6.6                # flat underside height above inner collar (Z = 8.0 mm)
 TAB_FOOT_THICK = 0.8             # flat top at Z = 1.4 + 6.6 + 0.8 = 8.8 mm (+0.3 mm above rim)
 TAB_ROOT_FILLET = 1.2
+TAB_BUTTRESS_Z = 4.8
 
 
 def get_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
@@ -181,7 +182,8 @@ def make_cross_section():
         pt(TAB_STEM_OUT_R, z_tab_under - 0.15), pt(TAB_STEM_OUT_R + 0.15, z_tab_under),
         pt(TAB_TIP_R, z_tab_under), pt(TAB_TIP_R, z_tab_top),
         pt(TAB_STEM_OUT_R, z_tab_root_top), pt(TAB_STEM_IN_R, z_tab_root_top),
-        pt(TAB_STEM_IN_R, T_FACE + TAB_ROOT_FILLET),
+        pt(TAB_STEM_IN_R, TAB_BUTTRESS_Z + TAB_ROOT_FILLET),
+        pt(TAB_STEM_IN_R - TAB_ROOT_FILLET, TAB_BUTTRESS_Z),
         pt(TAB_STEM_IN_R - TAB_ROOT_FILLET, T_FACE),
         pt(r_pout, T_FACE), pt(r_pout, z_pocket_top), pt(r_pin, z_pocket_top),
         pt(r_pin, T_FACE), pt(r_id, T_FACE),
@@ -212,8 +214,8 @@ def make_cross_section():
     draw_arrow(draw, (pt(29.1, -1.6)[0] + 90, pt(29.1, -1.6)[1]), pt(29.1, 0.2), color=(180, 70, 20), width=3, both=False)
     draw.text((pt(29.1, -1.6)[0] + 98, pt(29.1, -1.6)[1] - 14), f"Vent Slot ({(SLOT_OD-SLOT_ID)/2:.1f} mm wide, 6× @ 60°)", fill=(180, 70, 20), font=f_note)
 
-    draw_arrow(draw, (pt(22.5, 8.0)[0], pt(22.5, 8.0)[1]), pt(27.6, 5.4), color=(20, 120, 70), width=3, both=False)
-    draw.text((pt(12.5, 9.5)[0], pt(12.5, 9.5)[1]), f"{TAB_STEM_OUT_R-TAB_STEM_IN_R:.2f} mm curved stem\n+ 4-sided base gussets", fill=(20, 120, 70), font=f_note)
+    draw_arrow(draw, (pt(22.5, 8.0)[0], pt(22.5, 8.0)[1]), pt(27.0, 4.4), color=(20, 120, 70), width=3, both=False)
+    draw.text((pt(11.5, 9.5)[0], pt(11.5, 9.5)[1]), f"2.10 mm lower pedestal (Z≤4.8)\n→ 0.90 mm upper neck (2.0 mm)", fill=(20, 120, 70), font=f_note)
 
     draw_arrow(draw, (pt(32.5, 11.2)[0], pt(32.5, 11.2)[1]), pt(30.2, z_tab_root_top), color=(20, 90, 170), width=3, both=False)
     rim_rel = f"+{protrusion:.1f} mm tip / +0.6 mm root" if protrusion >= 0 else f"{abs(protrusion):.1f} mm below rim"
@@ -407,10 +409,110 @@ def make_rear_plan():
     img.resize((w // 2, h // 2), Image.LANCZOS).save(ASSET_DIR / "design_rear_plan.png")
 
 
+def make_bayonet_side():
+    w, h = 1600, 1160
+    img = Image.new("RGB", (w, h), (255, 255, 255))
+    draw = ImageDraw.Draw(img)
+    f_title = get_font(34, bold=True)
+    f_sub = get_font(22, bold=True)
+    f_dim = get_font(24, bold=True)
+    f_note = get_font(22, bold=False)
+
+    draw.rectangle([24, 24, w - 24, h - 24], outline=(180, 185, 195), width=3)
+    draw.text((55, 42), "DETAIL B2: BAYONET L-TAB SIDE PROFILE (RADIAL SECTION, UNITS: mm)", fill=(20, 25, 35), font=f_title)
+    draw.text((55, 86), "STEPPED 2.10 mm LOWER PEDESTAL → 0.90 mm UPPER NECK  |  0.8 → 1.1 mm TOP-TAPERED L-FOOT", fill=(85, 95, 110), font=f_sub)
+    draw.line([(40, 122), (w - 40, 122)], fill=(200, 205, 215), width=2)
+
+    # Coordinate transform: r in mm (R = 28.65 at x0), z in mm (Z = 0 at y0)
+    x0, y0, s = 700, 995, 74.0
+    pt = lambda r_mm, z_mm: (x0 + (r_mm - TAB_STEM_IN_R) * s, y0 - z_mm * s)
+
+    z_under = T_FACE + TAB_H_ENTRY          # 8.0 mm
+    z_tip_top = z_under + TAB_FOOT_THICK    # 8.8 mm
+    z_root_top = z_under + 1.1              # 9.1 mm
+    r_ped_in = TAB_STEM_IN_R - TAB_ROOT_FILLET   # 27.45 mm
+    r_out_gus = TAB_STEM_OUT_R + 0.8             # 30.35 mm
+    r_left, r_right = 26.0, 32.3
+
+    # Subtle shaded overlay for ceiling housing locking ledge (R = 29.70 -> 31.85, Z = 6.2 -> 8.0)
+    hl1, hl2 = pt(29.70, z_under), pt(31.85, 6.2)
+    draw.rectangle([hl1[0], hl1[1], hl2[0], hl2[1]], fill=(255, 242, 224), outline=(210, 140, 60), width=2)
+    draw.text((pt(29.90, 7.55)[0], pt(29.90, 7.55)[1]), "Housing\nLocking\nLedge", fill=(175, 95, 20), font=f_note)
+
+    # Dashed vertical reference for housing inner slot wall (Ø57.0 -> R = 28.50 mm)
+    hx = pt(28.50, 0)[0]
+    for yy in range(int(pt(28.50, 8.3)[1]), int(pt(28.50, 5.8)[1]), 14):
+        draw.line([(hx, yy), (hx, min(yy + 8, int(pt(28.50, 5.8)[1])))], fill=(210, 140, 60), width=2)
+
+    # Dashed horizontal reference for outer rim / ceiling plane (Z = 8.5 mm)
+    y_rim = pt(0, H_TOTAL)[1]
+    for xx in range(int(pt(24.6, 0)[0]), int(pt(32.8, 0)[0]), 22):
+        draw.line([(xx, y_rim), (min(xx + 12, int(pt(32.8, 0)[0])), y_rim)], fill=(140, 145, 155), width=2)
+    draw.text((pt(22.2, 8.88)[0], pt(22.2, 8.88)[1]), "Outer rim plane (Z = 8.5)", fill=(110, 115, 125), font=f_note)
+
+    # Main hatched cross-section polygon (collar floor + stepped curved bayonet tab)
+    tab_poly = [
+        pt(r_left, 0.0),
+        pt(r_right, 0.0),
+        pt(r_right, T_FACE),
+        pt(r_out_gus, T_FACE),
+        pt(TAB_STEM_OUT_R, T_FACE + 0.8),
+        pt(TAB_STEM_OUT_R, z_under - 0.15),
+        pt(TAB_STEM_OUT_R + 0.15, z_under),
+        pt(TAB_TIP_R, z_under),
+        pt(TAB_TIP_R, z_tip_top),
+        pt(TAB_STEM_OUT_R, z_root_top),
+        pt(TAB_STEM_IN_R, z_root_top),
+        pt(TAB_STEM_IN_R, TAB_BUTTRESS_Z + TAB_ROOT_FILLET),
+        pt(r_ped_in, TAB_BUTTRESS_Z),
+        pt(r_ped_in, T_FACE),
+        pt(r_left, T_FACE),
+    ]
+    fill_hatched_polygon(img, tab_poly, fill_color=(232, 238, 246), hatch_color=(175, 188, 204), outline=(25, 32, 42), spacing=20)
+
+    # Horizontal dimensions (top: neck, overhang, total depth — cleanly staggered)
+    draw_dim_h(draw, pt(TAB_STEM_IN_R, z_root_top)[0], pt(TAB_STEM_OUT_R, z_root_top)[0], pt(0, 9.55)[1], pt(TAB_STEM_IN_R, z_root_top)[1], pt(TAB_STEM_OUT_R, z_root_top)[1], "0.90", f_note, text_above=True, text_offset=6)
+    draw_dim_h(draw, pt(TAB_STEM_OUT_R, z_root_top)[0], pt(TAB_TIP_R, z_tip_top)[0], pt(0, 9.55)[1], pt(TAB_STEM_OUT_R, z_root_top)[1], pt(TAB_TIP_R, z_tip_top)[1], "1.55", f_note, text_above=True, text_offset=6)
+    draw_dim_h(draw, pt(TAB_STEM_IN_R, z_root_top)[0], pt(TAB_TIP_R, z_tip_top)[0], pt(0, 10.35)[1], pt(TAB_STEM_IN_R, z_root_top)[1], pt(TAB_TIP_R, z_tip_top)[1], "Total depth = 2.45 mm (Ø57.3 → Ø62.2)", f_dim, text_above=True, text_offset=8)
+
+    # Horizontal dimension (bottom: 2.10 mm lower pedestal)
+    draw_dim_h(draw, pt(r_ped_in, 0)[0], pt(TAB_STEM_OUT_R, 0)[0], y0 + 52, y0, y0, "2.10 mm lower pedestal", f_dim, text_above=False, text_offset=8)
+
+    # Vertical dimensions (left side: face, pedestal, 45° taper, upper neck)
+    x_vl = pt(24.6, 0)[0]
+    draw_dim_v(draw, pt(0, T_FACE)[1], pt(0, 0)[1], x_vl, pt(r_left, T_FACE)[0], pt(r_left, 0)[0], "1.4 mm face", f_note, text_right=False, text_offset=12)
+    draw_dim_v(draw, pt(0, TAB_BUTTRESS_Z)[1], pt(0, T_FACE)[1], x_vl, pt(r_ped_in, TAB_BUTTRESS_Z)[0], pt(r_ped_in, T_FACE)[0], "3.4 mm pedestal\n(Z = 1.4 → 4.8)", f_dim, text_right=False, text_offset=12)
+    draw_dim_v(draw, pt(0, TAB_BUTTRESS_Z + TAB_ROOT_FILLET)[1], pt(0, TAB_BUTTRESS_Z)[1], x_vl, pt(TAB_STEM_IN_R, 6.0)[0], pt(r_ped_in, TAB_BUTTRESS_Z)[0], "1.2 mm (45° taper)", f_note, text_right=False, text_offset=12)
+    draw_dim_v(draw, pt(0, z_under)[1], pt(0, 6.0)[1], x_vl, pt(TAB_STEM_IN_R, z_under)[0], pt(TAB_STEM_IN_R, 6.0)[0], "2.0 mm upper neck\n(0.90 mm thick)", f_dim, text_right=False, text_offset=12)
+
+    # Vertical dimensions (right side: tip 0.8 mm, root 1.1 mm, H_tab = 6.6 mm — well separated)
+    x_vr1 = pt(33.2, 0)[0]
+    x_vr2 = pt(36.3, 0)[0]
+    draw_dim_v(draw, pt(0, z_tip_top)[1], pt(0, z_under)[1], x_vr1, pt(TAB_TIP_R, z_tip_top)[0], pt(TAB_TIP_R, z_under)[0], "0.8 mm tip", f_note, text_right=True, text_offset=10)
+    draw_dim_v(draw, pt(0, z_root_top)[1], pt(0, z_under)[1], x_vr2, pt(TAB_STEM_OUT_R, z_root_top)[0], pt(TAB_TIP_R, z_under)[0], "1.1 mm root", f_note, text_right=True, text_offset=10)
+    draw_dim_v(draw, pt(0, z_under)[1], pt(0, T_FACE)[1], x_vr2, pt(TAB_TIP_R, z_under)[0], pt(r_right, T_FACE)[0], "H_tab = 6.6 mm\n(Z = 8.0 flat)", f_dim, text_right=True, text_offset=12)
+
+    # Callouts (placed cleanly inside open whitespace, zero overlap with dimension lines)
+    draw_arrow(draw, pt(31.4, 3.0), pt(29.95, 1.85), color=(20, 120, 70), width=3, both=False)
+    draw.text((pt(31.5, 3.45)[0], pt(31.5, 3.45)[1]), "0.8 mm outer gusset\n(+ 0.8×1.0 side gussets)", fill=(20, 120, 70), font=f_note)
+
+    draw_arrow(draw, pt(26.7, 7.3), pt(28.50, 7.0), color=(175, 95, 20), width=3, both=False)
+    draw.text((pt(24.8, 7.90)[0], pt(24.8, 7.90)[1]), "1.2 mm slot\n(0.15/side)", fill=(175, 95, 20), font=f_note)
+
+    draw_arrow(draw, pt(31.4, 5.2), pt(29.65, 7.90), color=(20, 90, 170), width=3, both=False)
+    draw.text((pt(31.5, 5.45)[0], pt(31.5, 5.45)[1]), "0.15 mm bevel\n(clears Ø59.4 ledge)", fill=(20, 90, 170), font=f_note)
+
+    # Bottom note
+    draw.text((55, h - 64), "Note: Tab is revolved as an 11.83° curved cylindrical arc (6.3 mm wide at R = 30.5 mm) to prevent flat-chord corner binding.", fill=(75, 85, 98), font=f_note)
+
+    img.resize((w // 2, h // 2), Image.LANCZOS).save(ASSET_DIR / "design_bayonet_side.png")
+
+
 if __name__ == "__main__":
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
     make_cross_section()
     make_bayonet_wedge()
+    make_bayonet_side()
     make_glass_pocket()
     make_rear_plan()
-    print(f"Generated 4 drawings in {ASSET_DIR}")
+    print(f"Generated 5 drawings in {ASSET_DIR}")

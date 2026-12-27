@@ -28,16 +28,16 @@ All features are concentric about the Z-axis (`X = 0, Y = 0`), with `Z = 0` at t
 | Total trim ring height / skirt depth | `H_total` | `8.5 mm` | Physically remeasured; bayonet L-foot top (`Z = 8.8 mm`) sits `+0.3 mm` above outer rim |
 | Front face wall thickness | `t_face` | `1.4 mm` *(or `1.6 mm`)* | Physically measured `1.4 mm`; `1.6 mm` optional for extra FDM stiffness |
 | Inner light aperture diameter | `ID` | `38.7 mm` | Forms a `1.65 mm` annular support ledge for the glass lens |
-| Glass lens press-fit pocket diameter | `D_glass_pocket` | `42.2 mm` | Fits `Ø42.0 mm` glass with `+0.2 mm` clearance + 3 crush-ribs @ 120° (`Ø41.85 mm` grip) |
+| Glass lens press-fit pocket diameter | `D_glass_pocket` | `42.5 mm` | Fits `Ø42.0 mm` glass with `+0.5 mm` nominal clearance + 3 crush-ribs @ 120° (`Ø42.15 mm` grip, snug after ~0.2 mm FDM bore shrinkage) |
 | Glass lens pocket depth | `H_glass_pocket` | `2.5 mm` | Fully seats `2.1 mm` thick glass with a `0.4 mm` protective lip |
-| Glass pocket outer wall thickness | `t_glass_wall` | `2.0 mm` | Outer diameter of glass collar = `46.2 mm` |
+| Glass pocket outer wall thickness | `t_glass_wall` | `2.0 mm` | Outer diameter of glass collar = `46.5 mm` (clears `Ø49.3 mm` MR16 bulb bezel) |
 | Vent slot count | `N_slots` | `6` | 60° polar array (kept for LED/can airflow) |
 | Vent slot inner / outer diameter | `D_slot_in` / `D_slot_out` | `57.0 mm` / `59.4 mm` | Radial width = `1.2 mm` |
 | Vent slot angular span | `A_slot` | `35.0°` | Rounded ends (`R = 0.6 mm`) |
 | Bayonet tab count | `N_tabs` | `3` | 120° polar array, rotated 30° onto the **solid bridges** between vent slots (keeps all 6 slots 100% open) |
 | Bayonet tab root pitch diameter | `D_tab_root` | `57.3 mm` | Inner wall (`R = 28.65 mm`) clears `Ø57.0 mm` housing slot inner wall by `0.15 mm` |
 | Bayonet tab tangential width | `W_tab` | `6.3 mm` | Housing entry cutout is `7.2 mm` wide (`0.45 mm` clearance/side — do not widen) |
-| Bayonet stem radial thickness | `t_tab_stem` | `0.90 mm` | **Curved cylindrical arc** (`11.83°` span, prevents flat-chord corner binding in `1.2 mm` locking channel) + 4-sided base gussets (`1.2 mm` inner, `0.8 mm` outer, `0.8 × 1.0 mm` tangential sides) |
+| Bayonet stem radial thickness | `t_tab_stem` | `2.10 mm` lower → `0.90 mm` upper neck | **Stepped curved arc** (`11.83°`): thick `2.10 mm` lower pedestal (`Z = 1.4 → 4.8 mm`, 45° taper to `Z = 6.0 mm`) below the housing face + `2.0 mm` tall `0.90 mm` upper neck (`Z = 6.0 → 8.0 mm`) inside the `1.2 mm` locking channel, plus outer (`0.8 mm`) & tangential (`0.8 × 1.0 mm`) base gussets |
 | Bayonet tab height (above inner collar) | `H_tab` | `6.6 mm` | Flat 90° underside (`Z = 8.0 mm`) with `0.15 mm` root bevel (`R = 29.55 → 29.70 mm`, clears `Ø59.4 mm` ledge) |
 | Bayonet L-hook total outer depth | `D_hook_total` | `2.45 mm` | Stem inner `R = 28.65 mm` to L-foot tip `R = 31.1 mm` (`Ø62.2 mm` tip circle, `0.4 mm` clear of `Ø63.0 mm` entry slot) |
 | Bayonet L-hook foot thickness | `t_hook` | `0.8 mm` tip → `1.1 mm` root | Top-tapered cantilever (`Z = 8.8 mm` tip, `Z = 9.1 mm` root) for ~1.9× bending strength while keeping the tip sleek and underside flat |
@@ -53,12 +53,12 @@ The table below compares each functional parameter in the 3D-printable replaceme
 | **Total Ring Height (`H_total`)** | `8.5 mm` *(physical)* | **`8.5 mm`** | `0.0 mm` | Exact match for flush ceiling skirt depth. |
 | **Front Face Thickness (`t_face`)** | `1.4 mm` *(physical)* | **`1.4 mm`** | `0.0 mm` | Exact match to original front wall thickness. |
 | **Inner Aperture (`ID`)** | `38.66 mm` *(±0.3)* | **`38.7 mm`** | `0.0 mm` | Exact match; provides a `1.65 mm` annular front shelf for the glass lens. |
-| **Glass Lens Retention** | `Ø42.0 × 2.1 mm` lens *(physical)* | **`Ø42.2 × 2.5 mm` pocket + 3 crush-ribs (`Ø41.85 mm` grip)** | *FDM upgrade* | Adds a `0.4 mm` protective rear lip and 3-point compliant press-fit to absorb FDM tolerance. |
+| **Glass Lens Retention** | `Ø42.0 × 2.1 mm` lens *(physical)* | **`Ø42.5 × 2.5 mm` pocket + 3 crush-ribs (`Ø42.15 mm` grip)** | *FDM upgrade* | Adds a `0.4 mm` protective rear lip and 3-point compliant press-fit sized for ~0.2 mm FDM inner-bore shrinkage. |
 | **Perimeter Vent Slots** | `6× @ 60°`, `Ø57.0–59.4 mm` (`1.2 mm` wide, `35°`) | **`6× @ 60°`, `Ø57.0–59.4 mm` (`1.2 mm` wide, `35°`)** | `0.0 mm` | Exact match to preserve convection airflow around the bulb. |
 | **Bayonet Tab Placement** | `3× @ 120°`, centered on alternating vent slots | **`3× @ 120°`, rotated `30°` onto solid bridges** | `+30°` | Original placement was an injection-mold shut-off necessity; shifting onto solid bridges strengthens the tab base and keeps all 6 vent slots open (housing is 3-fold symmetric). |
 | **Bayonet Tab Shape & Width (`W_tab`)** | `6.3 mm` *(`6.14–6.44 mm`)* | **`6.3 mm` curved cylindrical arc (`11.83°`)** | *Curved arc* | Eliminates flat-chord corner binding against the `Ø59.4 mm` locking channel and increases shell stiffness; keeps `0.45 mm`/side entry clearance. |
-| **Bayonet Stem Thickness (`t_tab_stem`)** | `~0.7 mm` *(`0.6–0.8 mm`)* | **`0.90 mm`** | **`+0.20 mm`** | Reinforced (~1.65× stiffer) to print as 2 solid `0.45 mm` FDM walls while still clearing the `1.2 mm` housing locking channel by `0.15 mm`/side. |
-| **Bayonet Root Transition** | Sharp molded root at slot edge | **4-sided base gussets (`1.2 mm` in, `0.8 mm` out, `0.8 × 1.0 mm` sides)** | *FDM upgrade* | Self-supporting (~45°) gussets below the housing face reinforce against both radial bending and clockwise twist-lock torque. |
+| **Bayonet Stem Thickness (`t_tab_stem`)** | `~0.7 mm` *(`0.6–0.8 mm`)* | **`2.10 mm` lower → `0.90 mm` upper neck** | **`+1.40 / +0.20 mm`** | Only the top `2.0 mm` (`Z = 6.0 → 8.0 mm`) enters the `1.2 mm` housing locking channel; reinforcing the lower stem (`Z = 1.4 → 4.8 mm`, 45° taper to `6.0 mm`) cuts the thin cantilever span by >3× (dramatically stronger against twist-lock torque). |
+| **Bayonet Root Transition** | Sharp molded root at slot edge | **Stepped `2.10 mm` pedestal + outer (`0.8 mm`) & side (`0.8 × 1.0 mm`) gussets** | *FDM upgrade* | Self-supporting (~45°) transitions below the housing face reinforce against both radial bending and clockwise twist-lock torque. |
 | **Bayonet Underside Height (`H_tab`)** | `~6.0 mm` *(reconstructed ±0.5 mm)* | **`6.6 mm`** *(`Z = 8.0 mm`, `+0.15 mm` root bevel)* | **`+0.6 mm`** | Positions the hook above the `8.5 mm` rim (`Z = 8.8 mm` tip) while breaking the 90° notch stress riser at the stem junction. |
 | **Bayonet Hook Thickness (`t_hook`)** | `~0.75 mm` *(`0.6–0.8 mm`)* | **`0.8 mm` tip → `1.1 mm` root** | `+0.05–0.35 mm` | Sleek `0.8 mm` outer tip with a top-only taper (`+0.3 mm` at root) that roughly doubles cantilever bending strength with zero extra support needed. |
 | **Bayonet L-Hook Depth / Catch Lip** | `2.30 mm` depth / `~1.6 mm` overhang | **`2.45 mm` depth / `1.55 mm` overhang** | `+0.15 mm` depth | Preserves the `~1.6 mm` locking catch lip with the thicker `0.90 mm` stem while keeping `0.4 mm` tip clearance inside the `Ø63.0 mm` entry cutout. |
@@ -75,15 +75,21 @@ The table below compares each functional parameter in the 3D-printable replaceme
 
 ![Detail B bayonet L-foot tangential view](asset/design_bayonet_wedge.png)
 
-*Tangential view of the `6.3 mm` wide L-foot showing the flat `6.6 mm` underside (`0.8 mm` foot thickness) for clean single-layer printing on supports.*
+*Tangential view of the `6.3 mm` wide L-foot showing the flat `6.6 mm` underside (`0.8 mm` outer tip thickness) for clean single-layer printing on supports.*
 
-**3. Detail C: Glass Press-Fit Pocket & 3× Crush-Ribs (`design_glass_pocket.png`)**
+**3. Detail B2: Bayonet L-Tab Side Profile (`design_bayonet_side.png`)**
+
+![Detail B2 bayonet L-tab side profile](asset/design_bayonet_side.png)
+
+*Radial cross-section of the reinforced bayonet tab showing the `2.10 mm` lower pedestal (`Z = 1.4 → 4.8 mm`), self-supporting `45°` taper (`Z = 4.8 → 6.0 mm`), `2.0 mm` tall `0.90 mm` upper neck inside the `1.2 mm` housing locking channel, `0.15 mm` underside bevel, `0.8 → 1.1 mm` top-tapered L-foot, and `0.8 mm` outer base gusset.*
+
+**4. Detail C: Glass Press-Fit Pocket & 3× Crush-Ribs (`design_glass_pocket.png`)**
 
 ![Detail C glass press-fit pocket](asset/design_glass_pocket.png)
 
-*Top view of the `Ø42.2 mm` pocket (`2.5 mm` deep) with 3 compliant crush-ribs at 120° (`Ø41.85 mm` grip circle) holding the `Ø42.0 × 2.1 mm` glass lens on the `1.65 mm` front aperture shelf.*
+*Top view of the `Ø42.5 mm` pocket (`2.5 mm` deep) with 3 compliant crush-ribs at 120° (`Ø42.15 mm` grip circle) holding the `Ø42.0 × 2.1 mm` glass lens on the `1.65 mm` front aperture shelf.*
 
-**4. Rear Orthographic Plan View — Ceiling Side (`design_rear_plan.png`)**
+**5. Rear Orthographic Plan View — Ceiling Side (`design_rear_plan.png`)**
 
 ![2D rear orthographic plan view](asset/design_rear_plan.png)
 
@@ -95,8 +101,8 @@ The table below compares each functional parameter in the 3D-printable replaceme
 
 ### 3.1 Glass Lens Press-Fit Pocket (`Ø42.0 × 2.1 mm`)
 - The front aperture (`Ø38.7 mm`) creates a **`1.65 mm` wide annular shelf** around the perimeter that stops the glass lens from falling out the front.
-- A raised circular pocket wall (`Ø42.2 mm` ID, `2.5 mm` deep above the shelf, `2.0 mm` wall thickness) surrounds the glass.
-- **Compliant Press-Fit Ribs:** Add **3 small vertical crush-ribs** (0.175 mm radial protrusion per side, 0.8 mm wide, chamfered lead-in at the top) spaced every 120° around the `Ø42.2 mm` pocket wall (effective gripping diameter `Ø41.85 mm`). Three-point kinematic centering absorbs FDM dimensional variance so the `Ø42.0 mm` glass presses in snugly without rocking or cracking.
+- A raised circular pocket wall (`Ø42.5 mm` ID, `2.5 mm` deep above the shelf, `2.0 mm` wall thickness) surrounds the glass.
+- **Compliant Press-Fit Ribs:** Add **3 small vertical crush-ribs** (0.175 mm radial protrusion per side, 0.8 mm wide, chamfered lead-in at the top) spaced every 120° around the `Ø42.5 mm` pocket wall (effective gripping diameter `Ø42.15 mm`). Three-point kinematic centering absorbs FDM dimensional variance so the `Ø42.0 mm` glass presses in snugly without rocking or cracking.
 
 ### 3.2 Twist-Lock Bayonet Tabs (3× @ 120°)
 Because the cover uses a **twist-lock / bayonet** mechanism (push in, rotate slightly to lock) rather than a bending snap-fit, the 3 tabs **do not need to flex radially**. This is a huge advantage for FDM printing:
@@ -147,7 +153,7 @@ Because the cover uses a **twist-lock / bayonet** mechanism (push in, rotate sli
 
 Before printing the full `8.5 mm` trim ring in final heat-resistant filament:
 
-1. **Print a Bayonet & Glass-Pocket Test Ring (~15 min, PLA is fine):** Export a thin (`2.5 mm` base) test ring containing the **`Ø42.2 mm` glass press-fit pocket** (with 3 crush-ribs) and the **3 twist-lock bayonet tabs** (flat `6.6 mm` underside).
+1. **Print a Bayonet & Glass-Pocket Test Ring (~15 min, PLA is fine):** Export a thin (`2.5 mm` base) test ring containing the **`Ø42.5 mm` glass press-fit pocket** (with 3 crush-ribs) and the **3 twist-lock bayonet tabs** (flat `6.6 mm` underside).
 2. **Test Both Fits:**
    - Press the `Ø42.0 × 2.1 mm` round glass piece into the pocket—verify snug retention without excessive force.
    - Push the test ring into the ceiling pot light sleeve and twist-lock—verify smooth slot entry and flush seating.

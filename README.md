@@ -18,17 +18,17 @@ All measurements were extracted photogrammetrically from the reference photos (`
 | :--- | :---: |
 | Outer Diameter (OD) | **72.2 mm** |
 | Inner Light Aperture (ID) | **38.7 mm** |
-| Round Glass Lens (Press-Fit Pocket) | **Ø42.0 mm × 2.1 mm** *(physically measured)* |
+| Round Glass Lens (Press-Fit Pocket) | **Ø42.5 mm pocket** (`Ø42.15 mm` crush-rib grip for `Ø42.0 × 2.1 mm` glass) |
 | Total Ring Height / Outer Skirt Depth | **8.5 mm** *(physically remeasured; tab tip at `8.8 mm`, root taper `9.1 mm`)* |
 | Front Face Wall Thickness | **1.4 mm** *(physically measured)* |
 | Perimeter Vent Slots | **6× @ 60°** (`Ø57.0–59.4 mm`, `1.2 mm` wide, `35°` span) |
-| Twist-Lock Bayonet Tabs | **3× @ 120°** (curved cylindrical arc on solid bridges; `6.3 mm` wide, `0.90 mm` stem, 4-sided base gussets, flat `6.6 mm` underside, `0.8 → 1.1 mm` tapered L-foot) |
+| Twist-Lock Bayonet Tabs | **3× @ 120°** (stepped curved arc on solid bridges; `2.10 mm` lower pedestal → `0.90 mm` upper neck, `6.3 mm` wide, flat `6.6 mm` underside, `0.8 → 1.1 mm` tapered L-foot) |
 
 ## Documentation & Scripts
 
 - **[MEASUREMENT.md](MEASUREMENT.md)** — Full photogrammetric calibration, parallax analysis, master dimension table (mm), broken-tab inspection, and manual caliper measurements.
 - **[DESIGN.md](DESIGN.md)** — Failure analysis, parametric CAD specification, 2D engineering drawings, FDM-friendly bayonet & glass-pocket design, heat-resistant filament selection, print settings, and fit-test workflow.
-- **[scripts/generate_2d_drawings.py](scripts/generate_2d_drawings.py)** — Parametric Python (`Pillow`) script that regenerates all four to-scale 2D engineering drawings in `asset/`.
+- **[scripts/generate_2d_drawings.py](scripts/generate_2d_drawings.py)** — Parametric Python (`Pillow`) script that regenerates all five to-scale 2D engineering drawings in `asset/`.
 - **[scripts/pot_light_cover.py](scripts/pot_light_cover.py)** — Parametric `build123d` CAD script that generates [output/pot_light_cover.stl](output/pot_light_cover.stl) and [output/pot_light_cover.step](output/pot_light_cover.step).
 - **[requirements.txt](requirements.txt)** — Python dependencies for regenerating the 2D drawings and 3D CAD exports.
 
