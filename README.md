@@ -46,8 +46,22 @@ python3 scripts/generate_2d_drawings.py
 python3 scripts/pot_light_cover.py
 ```
 
-## Recommended Workflow
+## 3D Printing & Installation Instructions
 
-1. **Model the parametric part:** Use the finalized parameter table in [DESIGN.md](DESIGN.md#2-parametric-cad-architecture) (`8.5 mm` outer skirt, `Ø42.0 × 2.1 mm` glass press-fit pocket, 6 vent slots, and 3 rigid twist-lock bayonet tabs).
-2. **Print a quick bayonet & glass-pocket test ring (~15 min, PLA OK):** Verify both the glass press-fit and twist-lock engagement in the ceiling fixture.
-3. **Print final cover in heat-resistant filament:** Use **PETG** (for cool LED bulbs) or **ASA/ABS** — avoid PLA for permanent ceiling installation due to thermal creep.
+Download **[output/pot_light_cover.stl](output/pot_light_cover.stl)** (~`8.5 cm³` / `~10–11 g` of filament) and slice with the settings below:
+
+### Recommended Slicer Settings
+| Setting | Value | Why |
+| :--- | :--- | :--- |
+| **Material** | **ASA / ABS** *(best)* or **PETG** *(cool LED bulbs only)* | **Do not use PLA** for permanent installation—softens/creeps at 45–60 °C inside ceiling fixtures. |
+| **Build Orientation** | **Front face down (`Z = 0`)** | Cleanest visible ceiling finish; textured PEI sheet matches the original matte texture. |
+| **Nozzle / Layer Height** | `0.4 mm` nozzle / **`0.16 mm`** layer height | Crisp `0.5 mm` bayonet wedge slope and smooth front edge chamfer. |
+| **Walls / Perimeters** | **`4` walls** + **Arachne** wall generator enabled | Ensures the `0.90 mm` bayonet stems print as 2 solid continuous perimeter lines (no weak gap-fill). |
+| **Infill** | `25%` Gyroid | Solid enough for the ring body without wasting print time. |
+| **Supports** | **Tree / Organic (build plate only)** | Supports only the three 90° bayonet L-feet undersides; easy clean breakaway. |
+| **Cooling / Temp** | `+5 °C` nozzle temp, **reduced part cooling** (20–30% PETG, 0–15% ASA/ABS) | Maximizes Z-axis interlayer adhesion on the vertical bayonet stems. |
+
+### Post-Processing & Installation
+1. **Remove tree supports** from under the three bayonet L-feet and verify the `6.0 → 5.5 mm` sloped undersides are clean.
+2. **Press-fit the round glass lens (`Ø42.0 × 2.1 mm`)** into the rear circular pocket until seated flat against the front shelf (held by the 3× `120°` crush-ribs).
+3. **Install into ceiling housing:** With the light **switched off and cool**, align the 3 bayonet L-feet with the `7.2 mm` entry cutouts in the black housing ring, push straight up, and **twist clockwise** (looking up at the ceiling) until the self-tightening wedge pulls the cover flush.
