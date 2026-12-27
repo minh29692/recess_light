@@ -58,10 +58,10 @@ Download **[output/pot_light_cover.stl](output/pot_light_cover.stl)** (~`8.5 cm�
 | **Nozzle / Layer Height** | `0.4 mm` nozzle / **`0.16 mm`** layer height | Crisp flat bayonet underside and smooth front edge chamfer. |
 | **Walls / Perimeters** | **`4` walls** + **Arachne** wall generator enabled | Ensures the `0.90 mm` bayonet stems print as 2 solid continuous perimeter lines (no weak gap-fill). |
 | **Infill** | `25%` Gyroid | Solid enough for the ring body without wasting print time. |
-| **Supports** | **Tree / Organic (build plate only)**, `Top Z distance = 0.20 mm` | Supports only the three flat 90° bayonet L-feet (`< 1 g`); snaps off cleanly with fingernails. |
+| **Supports** | **Snug or Tree / Organic (Everywhere or paint-on enforcers)**, `Top / Bottom Z distance = 0.20 mm` | Supports only the three flat 90° bayonet L-feet (`< 1 g`, resting on the inner ring floor—do *not* restrict to build plate only); snaps off cleanly with fingernails. |
 | **Cooling / Temp** | `+5 °C` nozzle temp, **reduced part cooling** (20–30% PETG, 0–15% ASA/ABS) | Maximizes Z-axis interlayer adhesion on the vertical bayonet stems. |
 
 ### Post-Processing & Installation
-1. **Remove tree supports** from under the three bayonet L-feet and verify the flat `6.0 mm` locking undersides are clean.
+1. **Remove supports** from under the three bayonet L-feet and verify the flat `6.0 mm` locking undersides are clean.
 2. **Press-fit the round glass lens (`Ø42.0 × 2.1 mm`)** into the rear circular pocket until seated flat against the front shelf (held by the 3× `120°` crush-ribs).
 3. **Install into ceiling housing:** With the light **switched off and cool**, align the 3 bayonet L-feet with the `7.2 mm` entry cutouts in the black housing ring, push straight up, and **twist clockwise** (looking up at the ceiling) until locked flush.

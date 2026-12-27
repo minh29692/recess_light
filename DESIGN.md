@@ -118,7 +118,7 @@ Because the cover uses a **twist-lock / bayonet** mechanism (push in, rotate sli
 - **Layer Height:** `0.16 mm` (better overhang quality on snap-hook chamfers and cleaner curved front bevel).
 - **Walls / Perimeters:** `4` (makes the rim wall and retaining tabs solid).
 - **Infill:** 25% Gyroid (for the main ring body).
-- **Supports:** Enable **tree / organic supports (touching build plate only)** strictly under the three 90° bayonet L-feet so their flat locking undersides print crisp and dimensionally accurate.
+- **Supports:** Enable **Snug or tree / organic supports (Everywhere or paint-on enforcers, not build plate only)** strictly under the three 90° bayonet L-feet (`Top / Bottom Z distance = 0.20 mm`) so they rest cleanly on the inner ring floor and their flat locking undersides print crisp and dimensionally accurate.
 
 ---
 
