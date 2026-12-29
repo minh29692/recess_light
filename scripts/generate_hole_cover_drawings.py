@@ -54,13 +54,23 @@ R_SCREW_CLR = D_SCREW_CLR / 2.0     # 2.3
 T_RIB = 1.6
 Z_RIB_TOP = 6.0
 
-# Part 2: Rear Toggle Bar
+# 4x Anti-Rotation Guide Posts flanking the 16.0 mm toggle bar (channel width = 17.6 mm)
+POST_X_CENTER = 14.0
+POST_LEN_X = 6.0
+POST_Y_INNER = 8.8
+POST_THICK_Y = 3.0
+Z_POST_TOP = 20.0
+POST_CHAMFER = 2.0
+
+# Part 2: Rear Toggle Bar (captive #8-32 hex nut + 45 deg conical screw-guide funnel)
 L_BAR = 70.0
 W_BAR = 16.0
-H_BAR = 6.0
+H_BAR = 7.0
 AF_NUT_PKT = 9.05
 H_NUT_PKT = 3.6
-T_BAR_FLOOR = H_BAR - H_NUT_PKT     # 2.4
+T_BAR_FLOOR = H_BAR - H_NUT_PKT     # 3.4 mm (1.5 mm flat bearing + 1.9 mm conical funnel)
+FUNNEL_DEPTH = 1.9
+FUNNEL_R_BOT = R_SCREW_CLR + FUNNEL_DEPTH  # 4.2 mm (Ø8.4 mm mouth)
 
 # Part 3: Flush Cosmetic Center Plug
 D_PLUG = 11.8
@@ -278,6 +288,16 @@ def make_cross_section():
     draw.text((pt(-45.5, 9.6)[0], pt(-45.5, 9.6)[1]), 'Drywall\n(12.7 mm)', fill=(105, 85, 55), font=f_note)
     draw.text((pt(37.5, 9.6)[0], pt(37.5, 9.6)[1]), 'Drywall\n(12.7 mm)', fill=(105, 85, 55), font=f_note)
 
+    # Background projection of the 2x rear anti-rotation guide posts (X = ±11..17 mm, Z = 1.6..20.0 mm)
+    for side in (-1, 1):
+        p_x1 = side * (POST_X_CENTER - POST_LEN_X / 2)
+        p_x2 = side * (POST_X_CENTER + POST_LEN_X / 2)
+        gx1, gx2 = sorted([p_x1, p_x2])
+        gp1, gp2 = pt(gx1, Z_POST_TOP), pt(gx2, T_FACE)
+        draw.rectangle([gp1[0], gp1[1], gp2[0], gp2[1]], fill=(238, 242, 248), outline=(95, 110, 130), width=2)
+        # Taper line at Z = 18.0 mm
+        draw_dashed_line(draw, pt(gx1, Z_POST_TOP - POST_CHAMFER), pt(gx2, Z_POST_TOP - POST_CHAMFER), dash=6, gap=4, color=(115, 130, 150), width=2)
+
     # Part 1: Flat-backed 1.6 mm Ceiling Faceplate with 0.8 mm x 45 deg front edge chamfer
     for side in (-1, 1):
         face_half = [
@@ -300,18 +320,19 @@ def make_cross_section():
         # Distinguish radial stiffening rib region lightly (non-sectioned or lighter line)
         draw.line([pt(side * R_COLLAR_IN, T_FACE), pt(side * R_BOSS_OUT, T_FACE)], fill=(120, 130, 145), width=2)
 
-    # Part 2: Rear Toggle Bar seated flat on top of 12.7 mm drywall (Z = 14.3 -> 20.3)
+    # Part 2: Rear Toggle Bar seated flat on top of 12.7 mm drywall (Z = 14.3 -> 21.3) with 45 deg conical funnel
     z_bar_bot = z_ceil_top
     z_bar_top = z_bar_bot + H_BAR
     z_nut_bot = z_bar_bot + T_BAR_FLOOR
     for side in (-1, 1):
         bar_half = [
-            pt(side * R_SCREW_CLR, z_bar_bot),
+            pt(side * FUNNEL_R_BOT, z_bar_bot),
             pt(side * (L_BAR / 2), z_bar_bot),
             pt(side * (L_BAR / 2), z_bar_top),
             pt(side * (AF_NUT_PKT / 2), z_bar_top),
             pt(side * (AF_NUT_PKT / 2), z_nut_bot),
             pt(side * R_SCREW_CLR, z_nut_bot),
+            pt(side * R_SCREW_CLR, z_bar_bot + FUNNEL_DEPTH),
         ]
         fill_hatched_polygon(
             img,
@@ -350,7 +371,7 @@ def make_cross_section():
     draw_dim_h(draw, pt(-R_OD, 0)[0], pt(-R_HOLE, 0)[0], y0 + 115, y0 - FRONT_CHAMFER * s, y0 - T_FACE * s, f"{R_OD - R_HOLE:.1f} mm", f_note, text_above=False, text_offset=8)
 
     # Toggle bar length above
-    draw_dim_h(draw, pt(-L_BAR / 2, z_bar_top)[0], pt(L_BAR / 2, z_bar_top)[0], y0 - 26.5 * s, y0 - z_bar_top * s, y0 - z_bar_top * s, f"Rear Toggle Bar L = {L_BAR:.1f} mm (6.0 mm overlap/side)", f_dim, color=(20, 75, 135), text_above=True, text_offset=10)
+    draw_dim_h(draw, pt(-L_BAR / 2, z_bar_top)[0], pt(L_BAR / 2, z_bar_top)[0], y0 - 27.5 * s, y0 - z_bar_top * s, y0 - z_bar_top * s, f"Rear Toggle Bar L = {L_BAR:.1f} mm (6.0 mm overlap/side)", f_dim, color=(20, 75, 135), text_above=True, text_offset=10)
 
     # Dimensions (Vertical)
     draw_dim_v(draw, y0 - z_ceil_top * s, y0 - z_ceil_bot * s, pt(-49.5, 0)[0], pt(-drywall_ext, z_ceil_top)[0], pt(-drywall_ext, z_ceil_bot)[0], f'T = {T_CEILING_NOM:.1f} mm\n(fits 6–25 mm)', f_dim, color=(135, 95, 45), text_right=False, text_offset=12)
@@ -360,14 +381,14 @@ def make_cross_section():
     draw_dim_v(draw, y0 - z_tip * s, y0 - Z_SHELF_BOT * s, pt(49.5, 0)[0], pt(D_SCREW / 2, z_tip)[0], pt(R_BOSS_OUT, Z_SHELF_BOT)[0], f'#8-32 × 1-1/2"\n({L_SCREW:.1f} mm)', f_dim, text_right=True, text_offset=12)
 
     # Callout annotations
-    draw_arrow(draw, pt(-22.0, 36.0), pt(-2.2, 34.0), color=(45, 52, 62), width=3, both=False)
-    draw.text((pt(-54.0, 38.0)[0], pt(-54.0, 38.0)[1]), '#8-32 × 1-1/2" Machine Screw\n(+25.2 mm spare thread above nut)', fill=(45, 52, 62), font=f_note)
+    draw_arrow(draw, pt(-22.0, 36.5), pt(-2.2, 34.5), color=(45, 52, 62), width=3, both=False)
+    draw.text((pt(-54.0, 38.5)[0], pt(-54.0, 38.5)[1]), '#8-32 × 1-1/2" Machine Screw\n(+24.2 mm spare thread above nut)', fill=(45, 52, 62), font=f_note)
 
-    draw_arrow(draw, pt(18.0, 34.0), pt(4.6, 18.8), color=(35, 42, 52), width=3, both=False)
-    draw.text((pt(18.5, 36.2)[0], pt(18.5, 36.2)[1]), "Captive #8-32 Hex Nut\n(9.05 mm AF anti-spin pocket)", fill=(35, 42, 52), font=f_note)
+    draw_arrow(draw, pt(18.0, 35.0), pt(4.6, 19.6), color=(35, 42, 52), width=3, both=False)
+    draw.text((pt(18.5, 37.2)[0], pt(18.5, 37.2)[1]), "Captive #8-32 Hex Nut\n+ 45° Conical Screw Funnel", fill=(35, 42, 52), font=f_note)
 
-    draw_arrow(draw, pt(-41.0, 24.5), pt(-27.0, 20.5), color=(20, 75, 135), width=3, both=False)
-    draw.text((pt(-60.0, 27.0)[0], pt(-60.0, 27.0)[1]), "PLA Toggle Bar (70 × 16 × 6 mm)\nzero flex, zero creep", fill=(20, 75, 135), font=f_note)
+    draw_arrow(draw, pt(-41.0, 25.0), pt(-27.0, 21.5), color=(20, 75, 135), width=3, both=False)
+    draw.text((pt(-60.0, 27.5)[0], pt(-60.0, 27.5)[1]), "PLA Toggle Bar (70 × 16 × 7 mm)\nlocked between 4× Guide Posts (Z=20)", fill=(20, 75, 135), font=f_note)
 
     draw_arrow(draw, pt(41.5, -3.2), pt(37.6, 0.4), color=(70, 70, 70), width=3, both=False)
     draw.text((pt(42.0, -2.2)[0], pt(42.0, -2.2)[1]), "Flat Back + 0.8 mm × 45° Front Chamfer", fill=(70, 70, 70), font=f_note)
@@ -527,6 +548,14 @@ def make_rear_plan():
             pts_rib.append(pt(rx * ca + ry * nx, rx * sa + ry * ny))
         draw.polygon(pts_rib, fill=(216, 223, 233), outline=(30, 35, 42), width=3)
 
+    # 4x Anti-Rotation Guide Posts flanking the 16.0 mm toggle bar channel (Y = ±8.8..11.8, X = ±11..17)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            px1, px2 = sorted([sx * (POST_X_CENTER - POST_LEN_X / 2), sx * (POST_X_CENTER + POST_LEN_X / 2)])
+            py1, py2 = sorted([sy * POST_Y_INNER, sy * (POST_Y_INNER + POST_THICK_Y)])
+            p_tl, p_br = pt(px1, py2), pt(px2, py1)
+            draw.rectangle([p_tl[0], p_tl[1], p_br[0], p_br[1]], fill=(185, 206, 232), outline=(20, 75, 135), width=3)
+
     # Central boss Ø17.0 OD / Ø4.6 clearance hole + dashed Ø12.0 inner counterbore
     r_bo = R_BOSS_OUT * s
     draw.ellipse([cx - r_bo, cy - r_bo, cx + r_bo, cy + r_bo], fill=(208, 216, 228), outline=(30, 35, 42), width=3)
@@ -549,11 +578,11 @@ def make_rear_plan():
     draw_arrow(draw, (1180, 395), (cx + R_COLLAR_OUT * s * math.cos(math.radians(52)), cy - R_COLLAR_OUT * s * math.sin(math.radians(52))), color=(45, 55, 70), width=3, both=False)
     draw.text((1190, 365), f"Centering Collar\nØ{D_COLLAR:.1f} / Ø{D_COLLAR-2*T_COLLAR:.1f}", fill=(45, 55, 70), font=f_note)
 
-    draw_arrow(draw, (1245, 565), pt(16.0, 0.8), color=(45, 55, 70), width=3, both=False)
-    draw.text((1255, 535), f"4× Radial Ribs\n({T_RIB:.1f} mm thick)", fill=(45, 55, 70), font=f_note)
+    draw_arrow(draw, (1245, 565), pt(POST_X_CENTER + 2.0, POST_Y_INNER + 2.0), color=(20, 75, 135), width=3, both=False)
+    draw.text((1255, 535), "4× Anti-Spin Posts\n(17.6 mm channel)", fill=(20, 75, 135), font=f_note)
 
-    draw_arrow(draw, (1300, 745), pt(6.5, 4.5), color=(20, 75, 135), width=3, both=False)
-    draw.text((1310, 715), f"Screw Boss Ø{D_BOSS_OUT:.1f}\n(Ø{D_SCREW_CLR:.1f} hole)", fill=(20, 75, 135), font=f_note)
+    draw_arrow(draw, (1300, 745), pt(6.5, 4.5), color=(45, 55, 70), width=3, both=False)
+    draw.text((1310, 715), f"Screw Boss Ø{D_BOSS_OUT:.1f}\n(Ø{D_SCREW_CLR:.1f} hole)", fill=(45, 55, 70), font=f_note)
 
     # Divider line between panels
     draw.line([(1535, 170), (1535, 1690)], fill=(210, 215, 222), width=2)
@@ -566,13 +595,26 @@ def make_rear_plan():
     bx, by, sb = 1970, 680, 10.2
     bpt = lambda x_mm, y_mm: (bx + x_mm * sb, by - y_mm * sb)
 
-    # Rounded rectangle for toggle bar (70 x 16 mm, R=3 mm)
+    # Rounded rectangle for toggle bar (70 x 16 mm, R=3 mm) + central X-locking bulge (19.6 x 20.4 mm)
+    BULGE_X, BULGE_Y = 19.6, 20.4
     draw.rounded_rectangle(
         [bpt(-L_BAR / 2, W_BAR / 2)[0], bpt(-L_BAR / 2, W_BAR / 2)[1], bpt(L_BAR / 2, -W_BAR / 2)[0], bpt(L_BAR / 2, -W_BAR / 2)[1]],
         radius=int(3.0 * sb),
         fill=(218, 236, 252),
         outline=(20, 75, 135),
         width=4,
+    )
+    draw.rounded_rectangle(
+        [bpt(-BULGE_X / 2, BULGE_Y / 2)[0], bpt(-BULGE_X / 2, BULGE_Y / 2)[1], bpt(BULGE_X / 2, -BULGE_Y / 2)[0], bpt(BULGE_X / 2, -BULGE_Y / 2)[1]],
+        radius=int(3.0 * sb),
+        fill=(218, 236, 252),
+        outline=(20, 75, 135),
+        width=4,
+    )
+    # Re-fill interior junction cleanly so the bulge merges visually into the bar
+    draw.rectangle(
+        [bpt(-BULGE_X / 2 - 1.5, W_BAR / 2 - 0.3)[0], bpt(-BULGE_X / 2 - 1.5, W_BAR / 2 - 0.3)[1], bpt(BULGE_X / 2 + 1.5, -W_BAR / 2 + 0.3)[0], bpt(BULGE_X / 2 + 1.5, -W_BAR / 2 + 0.3)[1]],
+        fill=(218, 236, 252),
     )
     # Dashed Ø58.0 hole overlap lines at X = ±29.0 mm
     for sx_mm in (-R_HOLE, R_HOLE):
@@ -591,31 +633,38 @@ def make_rear_plan():
     draw.ellipse([bx - r_h, by - r_h, bx + r_h, by + r_h], fill=(255, 255, 255), outline=(20, 75, 135), width=3)
 
     # Top view dimensions
-    draw_dim_h(draw, bpt(-L_BAR / 2, 0)[0], bpt(L_BAR / 2, 0)[0], by - W_BAR / 2 * sb - 115, by - W_BAR / 2 * sb, by - W_BAR / 2 * sb, f"L_bar = {L_BAR:.1f} mm", f_dim, text_above=True, text_offset=10)
+    draw_dim_h(draw, bpt(-L_BAR / 2, 0)[0], bpt(L_BAR / 2, 0)[0], by - BULGE_Y / 2 * sb - 105, by - W_BAR / 2 * sb, by - W_BAR / 2 * sb, f"L_bar = {L_BAR:.1f} mm", f_dim, text_above=True, text_offset=10)
     draw_dim_v(draw, by - W_BAR / 2 * sb, by + W_BAR / 2 * sb, bpt(L_BAR / 2 + 6.0, 0)[0], bpt(L_BAR / 2, W_BAR / 2)[0], bpt(L_BAR / 2, -W_BAR / 2)[0], f"W = {W_BAR:.1f}", f_dim, text_right=True, text_offset=10)
 
-    draw_arrow(draw, (bx + 140, by + 160), (bx + 42, by + 40), color=(20, 75, 135), width=3, both=False)
-    draw.text((bx + 148, by + 135), f"Captive #8-32 Hex Pocket\n{AF_NUT_PKT:.2f} mm AF × {H_NUT_PKT:.1f} mm deep", fill=(20, 75, 135), font=f_note)
+    draw_arrow(draw, (bx + 140, by + 165), (bx + 42, by + 40), color=(20, 75, 135), width=3, both=False)
+    draw.text((bx + 148, by + 140), f"Captive #8-32 Hex Pocket\n{AF_NUT_PKT:.2f} mm AF × {H_NUT_PKT:.1f} mm deep", fill=(20, 75, 135), font=f_note)
 
-    # Side Section View of Toggle Bar centered at (2040, 1280)
+    draw_arrow(draw, (bx - 165, by + 165), bpt(-BULGE_X / 2, -BULGE_Y / 2 + 1.5), color=(25, 110, 55), width=3, both=False)
+    draw.text((bx - 430, by + 140), "X-Locking Bulge (19.6 × 20.4)\nlocks X ±1.2 mm in 22 mm bay", fill=(25, 110, 55), font=f_note)
+
+    # Side Section View of Toggle Bar centered at (1970, 1280) with 45 deg conical screw-guide funnel
     sy = 1280
     spt = lambda x_mm, z_mm: (bx + x_mm * sb, sy - z_mm * sb)
-    draw.text((1580, 1030), "TOGGLE BAR SIDE SECTION", fill=(45, 55, 70), font=f_sub)
+    draw.text((1580, 1030), "TOGGLE BAR SIDE SECTION (WITH 45° SCREW FUNNEL)", fill=(45, 55, 70), font=f_sub)
 
     for side in (-1, 1):
         bar_s = [
-            spt(side * R_SCREW_CLR, 0.0),
+            spt(side * FUNNEL_R_BOT, 0.0),
             spt(side * (L_BAR / 2), 0.0),
             spt(side * (L_BAR / 2), H_BAR),
             spt(side * (AF_NUT_PKT / 2), H_BAR),
             spt(side * (AF_NUT_PKT / 2), T_BAR_FLOOR),
             spt(side * R_SCREW_CLR, T_BAR_FLOOR),
+            spt(side * R_SCREW_CLR, FUNNEL_DEPTH),
         ]
         fill_hatched_polygon(img, bar_s, fill_color=(218, 236, 252), hatch_color=(145, 188, 224), outline=(20, 75, 135), spacing=14, outline_w=4)
 
     draw_dim_v(draw, sy - H_BAR * sb, sy, spt(-L_BAR / 2 - 5.0, 0)[0], spt(-L_BAR / 2, H_BAR)[0], spt(-L_BAR / 2, 0)[0], f"H = {H_BAR:.1f}", f_dim, text_right=False, text_offset=10)
     draw_dim_v(draw, sy - H_BAR * sb, sy - T_BAR_FLOOR * sb, spt(L_BAR / 2 + 5.0, 0)[0], spt(L_BAR / 2, H_BAR)[0], spt(AF_NUT_PKT / 2, T_BAR_FLOOR)[0], f"{H_NUT_PKT:.1f} pocket", f_note, text_right=True, text_offset=10)
-    draw_dim_v(draw, sy - T_BAR_FLOOR * sb, sy, spt(L_BAR / 2 + 5.0, 0)[0], spt(AF_NUT_PKT / 2, T_BAR_FLOOR)[0], spt(L_BAR / 2, 0)[0], f"{T_BAR_FLOOR:.1f} floor", f_note, text_right=True, text_offset=10)
+    draw_dim_v(draw, sy - T_BAR_FLOOR * sb, sy, spt(L_BAR / 2 + 5.0, 0)[0], spt(AF_NUT_PKT / 2, T_BAR_FLOOR)[0], spt(L_BAR / 2, 0)[0], f"{T_BAR_FLOOR:.1f} base", f_note, text_right=True, text_offset=10)
+
+    draw_arrow(draw, (bx + 150, sy + 75), spt(3.4, 0.8), color=(25, 110, 55), width=3, both=False)
+    draw.text((bx + 158, sy + 52), "45° Screw Funnel (Ø8.4 → Ø4.6 mm)", fill=(25, 110, 55), font=f_note)
 
     # Bottom right summary box
     bx1, by1, bx2, by2 = 1580, 1410, 2520, 1690

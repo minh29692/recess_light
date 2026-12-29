@@ -2,8 +2,8 @@
 """Parametric 3D CAD generator for the 58 mm PLA ceiling hole cover (#8-32 x 1-1/2" hidden screw).
 
 Generates 100% support-free STL & STEP files in output/:
-  - output/hole_cover_faceplate.stl / .step   (Part 1: Ø76.0 mm tapered faceplate + recessed screw well)
-  - output/hole_cover_toggle_bar.stl / .step  (Part 2: 70 x 16 x 6 mm toggle bar + captive #8-32 hex nut)
+  - output/hole_cover_faceplate.stl / .step   (Part 1: Ø72.2 mm flat-backed faceplate + 4x anti-spin guide posts)
+  - output/hole_cover_toggle_bar.stl / .step  (Part 2: 70 x 16 x 7 mm toggle bar + conical screw funnel + #8-32 nut pocket)
   - output/hole_cover_plug.stl / .step        (Part 3: Ø11.8 mm flush press-fit cosmetic plug)
   - output/hole_cover_all_parts.stl           (All 3 parts laid out flat on Z=0 for single-plate printing)
 """
@@ -46,13 +46,26 @@ RIB_COUNT = 4
 T_RIB = 1.6
 Z_RIB_TOP = 6.0
 
-# Part 2: Rear Toggle Bar (captive #8-32 hex nut)
+# 4x Anti-Rotation Guide Posts flanking the 16.0 mm toggle bar (channel width = 17.6 mm)
+POST_X_CENTER = 14.0                  # Located at X = ±14.0 mm
+POST_LEN_X = 6.0                      # X = 11.0 -> 17.0 mm
+POST_Y_INNER = 8.8                    # 0.8 mm clearance/side over W_BAR = 16.0 mm
+POST_THICK_Y = 3.0                    # Y = 8.8 -> 11.8 mm
+Z_POST_TOP = 20.0                     # Engages toggle bar across 3/8", 1/2", and 5/8" drywall
+POST_CHAMFER = 2.0                    # 45 deg top inner lead-in funnels bar into channel (21.6 mm mouth)
+
+# Part 2: Rear Toggle Bar (captive #8-32 hex nut + self-centering screw funnel + X-locking bulge)
 L_BAR = 70.0                          # 6.0 mm overlap/side past Ø58 mm hole
 W_BAR = 16.0
-H_BAR = 6.0
+H_BAR = 7.0                           # 3.6 mm hex pocket + 1.5 mm bearing shelf + 1.9 mm conical funnel
 R_BAR_CORNER = 3.0
+BULGE_X = 19.6                        # Drops into 22.0 mm bay between X=±11.0 guide posts (±1.2 mm X lock)
+BULGE_Y = 20.4                        # Extends 1.4 mm/side past Y=±8.8 post inner faces
+BULGE_R = 3.0
 AF_NUT_PKT = 9.05                     # +0.32 mm clearance over 8.73 mm (11/32") #8-32 hex nut
-H_NUT_PKT = 3.6                       # Leaves 2.4 mm solid floor below nut
+H_NUT_PKT = 3.6                       # Recessed from top face (Z = 3.4 -> 7.0 mm)
+FUNNEL_DEPTH = 1.9                    # 45 deg conical screw lead-in on underside (Ø8.4 -> Ø4.6 mm)
+FUNNEL_R_BOT = R_SCREW_CLR + FUNNEL_DEPTH  # 4.2 mm (Ø8.4 mm entry mouth)
 
 # Part 3: Flush Cosmetic Center Plug
 D_PLUG = 11.8                         # 0.10 mm radial gap in Ø12.0 mm well
@@ -69,7 +82,8 @@ PLUG_RIB_WIDTH = 0.8
 
 
 def build_faceplate() -> Part:
-    """Part 1: Flat-backed 1.6 mm ceiling faceplate with centering collar, radial ribs & support-free #8-32 screw well."""
+    """Part 1: Flat-backed 1.6 mm ceiling faceplate with centering collar, radial ribs,
+    support-free #8-32 screw well, and 4x tapered anti-rotation guide posts."""
     with BuildPart() as bp:
         # 1. Main revolved body: 1.6 mm flat-backed faceplate (0.8 mm x 45 deg front chamfer) + collar + central boss
         with BuildSketch(Plane.XZ):
@@ -95,9 +109,6 @@ def build_faceplate() -> Part:
         revolve(axis=Axis.Z)
 
         # 2. Support-free 2-layer sequential bridge at Z = 7.0 -> 7.4 mm
-        # Layer 1 (Z = 7.0 -> 7.2): fill circular void except a 4.6 x 12.0 mm bridge slot
-        # Layer 2 (Z = 7.2 -> 7.4): fill circular void except a 4.6 x 4.6 mm square
-        # Above Z = 7.4: circular Ø4.6 mm hole sits on clean straight bridges!
         with BuildSketch(Plane.XY.offset(Z_SHELF_BOT)):
             Circle(R_BOSS_IN + 0.1)
             Rectangle(D_SCREW_CLR, D_BOSS_IN + 0.4, mode=Mode.SUBTRACT)
@@ -115,19 +126,43 @@ def build_faceplate() -> Part:
                     Rectangle(R_COLLAR_IN - R_BOSS_OUT + 1.0, T_RIB)
         extrude(amount=Z_RIB_TOP - T_FACE)
 
+        # 4. 4x tapered anti-rotation guide posts flanking the 16.0 mm toggle bar (Y = ±8.8..11.8, X = ±14.0)
+        # Inner top edge has a 2.0 mm x 45 deg lead-in chamfer to self-funnel the toggle bar into the channel.
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                with BuildPart(mode=Mode.PRIVATE) as post_bp:
+                    with BuildSketch(Plane.YZ.offset(sx * POST_X_CENTER)):
+                        y_in = sy * POST_Y_INNER
+                        y_out = sy * (POST_Y_INNER + POST_THICK_Y)
+                        y_ch = sy * (POST_Y_INNER + POST_CHAMFER)
+                        with BuildLine():
+                            Polyline(
+                                (y_in, T_FACE - 0.2),
+                                (y_out, T_FACE - 0.2),
+                                (y_out, Z_POST_TOP),
+                                (y_ch, Z_POST_TOP),
+                                (y_in, Z_POST_TOP - POST_CHAMFER),
+                                (y_in, T_FACE - 0.2),
+                            )
+                        make_face()
+                    extrude(amount=POST_LEN_X / 2.0, both=True)
+                insert(post_bp.part)
+
     return bp.part
 
 
 def build_toggle_bar() -> Part:
-    """Part 2: 70 x 16 x 6 mm rear toggle bar with captive #8-32 hex nut pocket."""
+    """Part 2: 70 x 16 x 7 mm rear toggle bar with 19.6 x 20.4 mm central X-locking bulge,
+    captive #8-32 hex nut pocket, and 45 deg conical screw-guide funnel on underside."""
     r_hex_circ = AF_NUT_PKT / math.sqrt(3.0)
     with BuildPart() as bp:
-        # Solid rounded bar
+        # Solid rounded bar + central X-locking bulge (trapped within 22.0 mm X-bay between guide posts)
         with BuildSketch(Plane.XY):
             RectangleRounded(L_BAR, W_BAR, R_BAR_CORNER)
+            RectangleRounded(BULGE_X, BULGE_Y, BULGE_R)
         extrude(amount=H_BAR)
 
-        # Captive #8-32 hex nut pocket recessed from top face
+        # Captive #8-32 hex nut pocket recessed from top face (Z = 3.4 -> 7.0 mm)
         with BuildSketch(Plane.XY.offset(H_BAR)):
             RegularPolygon(radius=r_hex_circ, side_count=6, major_radius=True)
         extrude(amount=-H_NUT_PKT, mode=Mode.SUBTRACT)
@@ -136,6 +171,22 @@ def build_toggle_bar() -> Part:
         with BuildSketch(Plane.XY):
             Circle(R_SCREW_CLR)
         extrude(amount=H_BAR + 1.0, mode=Mode.SUBTRACT)
+
+        # 45 deg conical screw-guide funnel on bottom face (Z = 0 -> 1.9 mm, Ø8.4 -> Ø4.6 mm)
+        # Prints 100% support-free and self-centers the #8-32 screw tip straight into the hex nut!
+        with BuildPart(mode=Mode.PRIVATE) as funnel_bp:
+            with BuildSketch(Plane.XZ):
+                with BuildLine():
+                    Polyline(
+                        (0.0, -0.1),
+                        (FUNNEL_R_BOT + 0.1, -0.1),
+                        (R_SCREW_CLR, FUNNEL_DEPTH),
+                        (0.0, FUNNEL_DEPTH),
+                        (0.0, -0.1),
+                    )
+                make_face()
+            revolve(axis=Axis.Z)
+        insert(funnel_bp.part, mode=Mode.SUBTRACT)
 
     return bp.part
 
@@ -205,8 +256,8 @@ if __name__ == "__main__":
     all_parts = Compound(
         children=[
             faceplate,
-            Pos(0, -52, 0) * toggle_bar,
-            Pos(50, 0, 0) * plug,
+            Pos(0, -50, 0) * toggle_bar,
+            Pos(48, 0, 0) * plug,
         ]
     )
     export_stl(all_parts, str(OUT_DIR / "hole_cover_all_parts.stl"))
