@@ -6,21 +6,21 @@ This document defines the mechanical design, parametric geometry, off-the-shelf 
 
 ## 1. Design Goals & Hardware Selection
 
-Removing a mini recessed pot light leaves an unfinished **Ø58.0 mm** circular cutout in the ceiling (typically `1/2"` / `12.7 mm` or `5/8"` / `15.9 mm` gypsum drywall) along with minor paint chipping or ragged drywall paper around the rim.
+Removing a mini recessed pot light leaves an unfinished **Ø58.0 mm** circular cutout in the ceiling (typically `12.5–20.0 mm` gypsum drywall or ceiling paneling) along with minor paint chipping or ragged drywall paper around the rim.
 
 Because **PLA** is stiff (`E ≈ 3200 MPa`) and creeps under sustained bending load, plastic spring clips are prone to cracking during insertion or sagging over time. Instead, this design uses a **single standard `#8-32 × 1-1/2"` machine screw and hex nut** hidden inside a recessed central counterbore covered by a flush snap-in PLA plug:
 
 1. **Zero PLA Flex / Zero Creep:** All clamping load is carried in compression by rigid PLA and steel threads—never bends or sags over time.
 2. **Clean, Hidden Fastener:** Low-profile matte faceplate (`Ø72.2 mm` OD, matching the original pot light trim ring in [MEASUREMENT.md](MEASUREMENT.md) with `7.1 mm` radial overlap) and a tiny **`Ø11.8 mm` flush press-fit center plug** that completely hides the screw head.
 3. **Blind Installation from Below:** The `70 mm` rear toggle bar threads onto the screw tip, tilts cleanly through the `Ø58 mm` hole (`~36°`), flattens behind the drywall, and tightens dead-flush with a `#2` Robertson (square) screwdriver.
-4. **Universal Ceiling Thickness:** Works on **`8.5 mm` to `25 mm` (`3/8"` to `1"`)** ceilings, covering `3/8"`, `1/2"`, and `5/8"` drywall with generous spare thread (`8.4 mm` collar/boss height sets the hard minimum).
+4. **Universal Ceiling Thickness:** Works on **`8.5 mm` to `25.0 mm`** ceilings with generous spare thread (`8.4 mm` collar/boss height sets the hard minimum).
 5. **100% Support-Free FDM Printing:** All 3 parts print flat with zero supports (~`25 g` PLA total, ~40 minutes print time).
 
 ### Required Off-the-Shelf Hardware (Home Depot / Hardware Store)
 | Item | Specification | Key Dimensions | Notes |
 | :--- | :--- | :--- | :--- |
 | **1× Machine Screw** | **`#8-32 × 1-1/2"` Round Head Square Drive** (Robertson `#2`) | Shaft `Ø4.17 mm` × `38.10 mm` long; Head `Ø7.85–8.2 mm` × `3.05 mm` tall | Zinc-plated or stainless steel. |
-| **1× Hex Nut** | **`#8-32` Machine Screw Hex Nut** | `11/32"` (`8.73 mm`) AF × `1/8"` (`3.18 mm`) thick | Use a **standard hex nut** (not a Nyloc lock nut) so it spins freely without stripping the PLA hex pocket. |
+| **1× Hex Nut** | **`#8-32` Machine Screw Hex Nut** | `8.73 mm` AF × `3.18 mm` thick | Use a **standard hex nut** (not a Nyloc lock nut) so it spins freely without stripping the PLA hex pocket. |
 
 > [!IMPORTANT]
 > **Electrical & Building Code Safety:** Before sealing any former pot light opening, confirm that all wiring has been disconnected or properly terminated inside an accessible, code-compliant electrical junction box (per NEC/CEC, active wire splices must not be buried loose behind a non-accessible cover). This 3D-printed PLA cover is intended for **unheated, non-fire-rated residential ceilings** only.
@@ -37,7 +37,7 @@ All faceplate features are concentric about the Z-axis (`X = 0, Y = 0`), with **
 | Parameter | Symbol | Default Value | Notes |
 | :--- | :--- | :---: | :--- |
 | Ceiling hole diameter | `D_hole` | `58.0 mm` | Tolerates `56.5–59.5 mm` (`±1.5 mm`) drywall cuts |
-| Supported ceiling thickness | `T_ceiling` | `8.5–25.0 mm` | Nominal `12.7 mm` (`1/2"` drywall); covers `3/8"`, `1/2"`, `5/8"`, and `1"` panels (hard min `8.4 mm` set by collar/boss height) |
+| Supported ceiling thickness | `T_ceiling` | `8.5–25.0 mm` | Covers `9.5–25.0 mm` ceilings (hard min `8.4 mm` set by collar/boss height) |
 | Screw clearance hole | `D_screw_clr` | `4.6 mm` | `+0.43 mm` clearance over `Ø4.17 mm` `#8-32` screw |
 | Captive hex nut pocket | `AF_nut_pkt` × `H_nut_pkt` | `9.05 mm` AF × `3.6 mm` | `+0.32 mm` FDM clearance over `8.73 mm` `#8-32` hex nut (anti-rotation locked) |
 
@@ -51,7 +51,7 @@ All faceplate features are concentric about the Z-axis (`X = 0, Y = 0`), with **
 | Recessed screw boss OD / ID | `D_boss_out` / `D_boss_in` | `Ø17.0 mm` / `Ø12.0 mm` | `2.5 mm` wall; `Ø12.0 mm` well fits `Ø8.2 mm` round head + `#2` Robertson screwdriver |
 | Screw bearing shelf Z-level | `Z_shelf` / `t_shelf` | `Z = 7.0 → 10.0 mm` (`3.0 mm`) | Hides `3.05 mm` screw head (`Z = 3.95 → 7.0 mm`), leaving `0.75 mm` air gap above the `3.2 mm` plug; uses 2-layer (`0.4 mm`) support-free step-bridge |
 | Radial stiffening ribs | `N_ribs` × `t_rib` | `4× @ 90°` × `1.6 mm` | Connects central boss to centering collar (`Z = 1.6 → 6.0 mm`) to prevent center bowing under screw tension |
-| Anti-rotation guide posts | `4×` (`6 × 3 mm`, `Z = 20.0`) | `17.6 mm` channel (`21.6 mm` mouth) | Located at `X = ±14.0 mm, Y = ±(8.8 → 11.8 mm)` with `2.0 mm × 45°` top inner lead-in chamfers; self-funnels the `16.0 mm` toggle bar into the channel and makes spinning impossible during tightening or removal (`3/8"`–`5/8"` drywall) |
+| Anti-rotation guide posts | `4×` (`6 × 3 mm`, `Z = 27.0`) | `17.6 mm` channel (`21.6 mm` mouth) | Located at `X = ±14.0 mm, Y = ±(8.8 → 11.8 mm)` with `2.0 mm × 45°` top inner lead-in chamfers; self-funnels the `16.0 mm` toggle bar into the channel and locks X/Y/rotation across `8.5–24.0 mm` ceilings (`5.4 mm` overlap on a `20.0 mm` ceiling) |
 
 #### Part 2 — Rear Toggle Bar (`output/hole_cover_toggle_bar.stl`)
 | Parameter | Symbol | Default Value | Notes |
@@ -75,7 +75,7 @@ All three drawings are generated to scale by [scripts/generate_hole_cover_drawin
 
 ![Section A-A installed diametral cross-section](asset/hole_cover_cross_section.png)
 
-*Full assembled cover installed in standard `1/2"` (`12.7 mm`) drywall (`Ø58.0 mm` hole), showing the flat-backed `1.6 mm` thin faceplate (`Ø72.2 mm` OD with `0.8 mm × 45°` front chamfer), `Ø55.6 mm` centering collar, `4×` anti-rotation guide posts (`Z = 20.0 mm`), recessed `Ø12.0 mm` screw well with `3.0 mm` bearing shelf, `#8-32 × 1-1/2"` round head screw (`24.2 mm` spare thread above nut), `70.0 × 16.0 × 7.0 mm` rear toggle bar with `45°` conical screw funnel and captive `#8-32` hex nut, and the flush `Ø11.8 mm` cosmetic plug hiding the screw head.*
+*Full assembled cover installed in a `20.0 mm` ceiling (`Ø58.0 mm` hole), showing the flat-backed `1.6 mm` thin faceplate (`Ø72.2 mm` OD with `0.8 mm × 45°` front chamfer), `Ø55.6 mm` centering collar, `4×` anti-rotation guide posts (`Z = 27.0 mm`, `5.4 mm` overlap with toggle bar), recessed `Ø12.0 mm` screw well with `3.0 mm` bearing shelf, `#8-32 × 1-1/2"` round head screw (`+16.9 mm` spare thread above nut), `70.0 × 16.0 × 7.0 mm` rear toggle bar with `45°` conical screw funnel and captive `#8-32` hex nut, and the flush `Ø11.8 mm` cosmetic plug hiding the screw head.*
 
 **2. Detail B: Recessed Screw Well, Support-Free Bridge & Flush Plug (`hole_cover_screw_detail.png`)**
 
@@ -93,14 +93,15 @@ All three drawings are generated to scale by [scripts/generate_hole_cover_drawin
 
 ## 3. Thread Stack-Up & Mechanical Verification
 
-With the `#8-32` screw head seated at **`Z = 7.0 mm`** (`5.4 mm` above the `Z = 1.6 mm` ceiling surface) and a `1-1/2"` (`38.10 mm`) shaft, the screw tip reaches **`Z = 45.10 mm`**:
+With the `#8-32 × 1-1/2"` (`38.10 mm` shaft) screw head seated at **`Z = 7.0 mm`** (`5.4 mm` above the `Z = 1.6 mm` ceiling surface), the screw tip reaches **`Z = 45.10 mm`**:
 
 | Ceiling Thickness | Top of Ceiling (`Z`) | Captive Nut Position (`Z`) | Spare Thread Above Nut | Fit Status |
 | :--- | :---: | :---: | :---: | :---: |
-| **`3/8"` (`9.5 mm`) Drywall** | `11.1 mm` | `14.5 → 17.7 mm` | `+27.4 mm` | 100% full engagement |
-| **`1/2"` (`12.7 mm`) Drywall** | `14.3 mm` | `17.7 → 20.9 mm` | `+24.2 mm` | 100% full engagement |
-| **`5/8"` (`15.9 mm`) Drywall** | `17.5 mm` | `20.9 → 24.1 mm` | `+21.0 mm` | 100% full engagement |
-| **`1"` (`25.4 mm`) Wood/Plaster** | `27.0 mm` | `30.4 → 33.6 mm` | `+11.5 mm` | 100% full engagement |
+| **`10.0 mm` Drywall** | `11.6 mm` | `15.0 → 18.2 mm` | `+26.9 mm` | 100% full engagement |
+| **`12.7 mm` Drywall** | `14.3 mm` | `17.7 → 20.9 mm` | `+24.2 mm` | 100% full engagement |
+| **`16.0 mm` Drywall** | `17.6 mm` | `21.0 → 24.2 mm` | `+20.9 mm` | 100% full engagement |
+| **`20.0 mm` Ceiling** | `21.6 mm` | `25.0 → 28.2 mm` | `+16.9 mm` | 100% full engagement |
+| **`25.0 mm` Ceiling** | `26.6 mm` | `30.0 → 33.2 mm` | `+11.9 mm` | 100% full engagement |
 
 - **Load Path:** Tightening the `#8-32` screw pulls the `70.0 mm` toggle bar flat against the upper drywall surface and transfers compressive clamping load through the `3.0 mm` bearing shelf and 4× radial stiffening ribs into the faceplate perimeter—zero cantilever bending in PLA and **zero creep over time**.
 - **Support-Free Counterbore:** Instead of printing a floating circular `Ø4.6 mm` hole over a `Ø12.0 mm` void (which would sag without supports), the CAD model cuts a standard 2-layer (`0.2 mm` × 2) sequential bridge (`4.6 × 12.0 mm` slot → `4.6 × 4.6 mm` square → `Ø4.6 mm` circle) directly below the bearing shelf so it bridges cleanly in PLA with zero supports and zero post-processing.

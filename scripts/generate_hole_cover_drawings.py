@@ -16,17 +16,15 @@ ASSET_DIR = Path(__file__).resolve().parent.parent / "asset"
 # --- Parametric dimensions (mm), synced with HOLE_COVER_DESIGN.md & scripts/hole_cover.py ---
 D_HOLE = 58.0
 R_HOLE = D_HOLE / 2.0               # 29.0
-T_CEILING_NOM = 12.7                # 1/2" drywall
-T_CEILING_MIN = 9.5                 # 3/8" drywall
-T_CEILING_MAX = 15.9                # 5/8" drywall
+T_CEILING_NOM = 20.0                # 20.0 mm (2 cm) ceiling
 
 # Hardware: #8-32 x 1-1/2" Round Head Square Drive Machine Screw + #8-32 Hex Nut
 D_SCREW = 4.17
 L_SCREW = 38.10                     # 1-1/2"
 D_HEAD = 8.0                        # ASME max 7.85-8.2 mm round head
-H_HEAD = 3.05                       # ASME max 0.120"
-AF_NUT = 8.73                       # 11/32"
-H_NUT = 3.18                        # 1/8"
+H_HEAD = 3.05                       # ASME max 3.05 mm
+AF_NUT = 8.73
+H_NUT = 3.18
 
 # Part 1: Ceiling Faceplate
 OD = 72.2
@@ -59,7 +57,7 @@ POST_X_CENTER = 14.0
 POST_LEN_X = 6.0
 POST_Y_INNER = 8.8
 POST_THICK_Y = 3.0
-Z_POST_TOP = 20.0
+Z_POST_TOP = 27.0                   # Engages toggle bar across 8.5–24.0 mm ceilings (5.4 mm overlap on 20 mm)
 POST_CHAMFER = 2.0
 
 # Part 2: Rear Toggle Bar (captive #8-32 hex nut + 45 deg conical screw-guide funnel)
@@ -252,7 +250,7 @@ def make_cross_section():
     draw.text((55, 44), "SECTION A-A: INSTALLED DIAMETRAL CROSS-SECTION (UNITS: mm)", fill=(20, 25, 35), font=f_title)
     draw.text(
         (55, 92),
-        '58.0 mm PLA CEILING HOLE COVER  |  #8-32 × 1-1/2" HIDDEN SCREW & TOGGLE BAR  |  1/2" (12.7 mm) DRYWALL',
+        '58.0 mm PLA CEILING HOLE COVER  |  #8-32 × 1-1/2" HIDDEN SCREW & TOGGLE BAR  |  20.0 mm CEILING',
         fill=(80, 90, 105),
         font=f_sub,
     )
@@ -264,9 +262,9 @@ def make_cross_section():
     # Centerline
     draw_dashed_line(draw, (cx, 175), (cx, 1360), dash=22, gap=12, color=(190, 60, 60), width=2)
 
-    # Drywall slabs
-    z_ceil_bot = T_FACE                     # 2.4
-    z_ceil_top = T_FACE + T_CEILING_NOM     # 15.1
+    # Ceiling / drywall slabs (20.0 mm)
+    z_ceil_bot = T_FACE                     # 1.6
+    z_ceil_top = T_FACE + T_CEILING_NOM     # 21.6
     drywall_ext = 47.0
     for side in (-1, 1):
         poly = [
@@ -285,17 +283,16 @@ def make_cross_section():
             angle_flip=True,
             outline_w=3,
         )
-    draw.text((pt(-45.5, 9.6)[0], pt(-45.5, 9.6)[1]), 'Drywall\n(12.7 mm)', fill=(105, 85, 55), font=f_note)
-    draw.text((pt(37.5, 9.6)[0], pt(37.5, 9.6)[1]), 'Drywall\n(12.7 mm)', fill=(105, 85, 55), font=f_note)
+    draw.text((pt(-45.5, 13.0)[0], pt(-45.5, 13.0)[1]), "Ceiling\n(20.0 mm)", fill=(105, 85, 55), font=f_note)
+    draw.text((pt(37.5, 13.0)[0], pt(37.5, 13.0)[1]), "Ceiling\n(20.0 mm)", fill=(105, 85, 55), font=f_note)
 
-    # Background projection of the 2x rear anti-rotation guide posts (X = ±11..17 mm, Z = 1.6..20.0 mm)
+    # Background projection of the 2x rear anti-rotation guide posts (X = ±11..17 mm, Z = 1.6..27.0 mm)
     for side in (-1, 1):
         p_x1 = side * (POST_X_CENTER - POST_LEN_X / 2)
         p_x2 = side * (POST_X_CENTER + POST_LEN_X / 2)
         gx1, gx2 = sorted([p_x1, p_x2])
         gp1, gp2 = pt(gx1, Z_POST_TOP), pt(gx2, T_FACE)
         draw.rectangle([gp1[0], gp1[1], gp2[0], gp2[1]], fill=(238, 242, 248), outline=(95, 110, 130), width=2)
-        # Taper line at Z = 18.0 mm
         draw_dashed_line(draw, pt(gx1, Z_POST_TOP - POST_CHAMFER), pt(gx2, Z_POST_TOP - POST_CHAMFER), dash=6, gap=4, color=(115, 130, 150), width=2)
 
     # Part 1: Flat-backed 1.6 mm Ceiling Faceplate with 0.8 mm x 45 deg front edge chamfer
@@ -317,10 +314,9 @@ def make_cross_section():
             pt(side * R_BOSS_IN, Z_SHELF_BOT),
         ]
         fill_hatched_polygon(img, face_half, fill_color=(235, 238, 242), hatch_color=(175, 185, 198), outline=(30, 35, 42), spacing=14)
-        # Distinguish radial stiffening rib region lightly (non-sectioned or lighter line)
         draw.line([pt(side * R_COLLAR_IN, T_FACE), pt(side * R_BOSS_OUT, T_FACE)], fill=(120, 130, 145), width=2)
 
-    # Part 2: Rear Toggle Bar seated flat on top of 12.7 mm drywall (Z = 14.3 -> 21.3) with 45 deg conical funnel
+    # Part 2: Rear Toggle Bar seated flat on top of 20.0 mm ceiling (Z = 21.6 -> 28.6) with 45 deg conical funnel
     z_bar_bot = z_ceil_top
     z_bar_top = z_bar_bot + H_BAR
     z_nut_bot = z_bar_bot + T_BAR_FLOOR
@@ -371,7 +367,7 @@ def make_cross_section():
     draw_dim_h(draw, pt(-R_OD, 0)[0], pt(-R_HOLE, 0)[0], y0 + 115, y0 - FRONT_CHAMFER * s, y0 - T_FACE * s, f"{R_OD - R_HOLE:.1f} mm", f_note, text_above=False, text_offset=8)
 
     # Toggle bar length above
-    draw_dim_h(draw, pt(-L_BAR / 2, z_bar_top)[0], pt(L_BAR / 2, z_bar_top)[0], y0 - 27.5 * s, y0 - z_bar_top * s, y0 - z_bar_top * s, f"Rear Toggle Bar L = {L_BAR:.1f} mm (6.0 mm overlap/side)", f_dim, color=(20, 75, 135), text_above=True, text_offset=10)
+    draw_dim_h(draw, pt(-L_BAR / 2, z_bar_top)[0], pt(L_BAR / 2, z_bar_top)[0], y0 - 33.0 * s, y0 - z_bar_top * s, y0 - z_bar_top * s, f"Rear Toggle Bar L = {L_BAR:.1f} mm (6.0 mm overlap/side)", f_dim, color=(20, 75, 135), text_above=True, text_offset=10)
 
     # Dimensions (Vertical)
     draw_dim_v(draw, y0 - z_ceil_top * s, y0 - z_ceil_bot * s, pt(-49.5, 0)[0], pt(-drywall_ext, z_ceil_top)[0], pt(-drywall_ext, z_ceil_bot)[0], f'T = {T_CEILING_NOM:.1f} mm\n(fits 8.5–25 mm)', f_dim, color=(135, 95, 45), text_right=False, text_offset=12)
@@ -381,14 +377,14 @@ def make_cross_section():
     draw_dim_v(draw, y0 - z_tip * s, y0 - Z_SHELF_BOT * s, pt(49.5, 0)[0], pt(D_SCREW / 2, z_tip)[0], pt(R_BOSS_OUT, Z_SHELF_BOT)[0], f'#8-32 × 1-1/2"\n({L_SCREW:.1f} mm)', f_dim, text_right=True, text_offset=12)
 
     # Callout annotations
-    draw_arrow(draw, pt(-22.0, 36.5), pt(-2.2, 34.5), color=(45, 52, 62), width=3, both=False)
-    draw.text((pt(-54.0, 38.5)[0], pt(-54.0, 38.5)[1]), '#8-32 × 1-1/2" Machine Screw\n(+24.2 mm spare thread above nut)', fill=(45, 52, 62), font=f_note)
+    draw_arrow(draw, pt(-22.0, 41.0), pt(-2.2, 39.0), color=(45, 52, 62), width=3, both=False)
+    draw.text((pt(-55.0, 43.0)[0], pt(-55.0, 43.0)[1]), '#8-32 × 1-1/2" Machine Screw\n(+16.9 mm spare thread above nut)', fill=(45, 52, 62), font=f_note)
 
-    draw_arrow(draw, pt(18.0, 35.0), pt(4.6, 19.6), color=(35, 42, 52), width=3, both=False)
-    draw.text((pt(18.5, 37.2)[0], pt(18.5, 37.2)[1]), "Captive #8-32 Hex Nut\n+ 45° Conical Screw Funnel", fill=(35, 42, 52), font=f_note)
+    draw_arrow(draw, pt(18.0, 39.5), pt(4.6, 26.8), color=(35, 42, 52), width=3, both=False)
+    draw.text((pt(18.5, 41.8)[0], pt(18.5, 41.8)[1]), "Captive #8-32 Hex Nut\n+ 45° Conical Screw Funnel", fill=(35, 42, 52), font=f_note)
 
-    draw_arrow(draw, pt(-41.0, 25.0), pt(-27.0, 21.5), color=(20, 75, 135), width=3, both=False)
-    draw.text((pt(-60.0, 27.5)[0], pt(-60.0, 27.5)[1]), "PLA Toggle Bar (70 × 16 × 7 mm)\nlocked between 4× Guide Posts (Z=20)", fill=(20, 75, 135), font=f_note)
+    draw_arrow(draw, pt(-40.0, 31.0), pt(-27.0, 28.8), color=(20, 75, 135), width=3, both=False)
+    draw.text((pt(-60.5, 33.5)[0], pt(-60.5, 33.5)[1]), "PLA Toggle Bar (70 × 16 × 7 mm)\nlocked by 4× Guide Posts (Z=27)", fill=(20, 75, 135), font=f_note)
 
     draw_arrow(draw, pt(41.5, -3.2), pt(37.6, 0.4), color=(70, 70, 70), width=3, both=False)
     draw.text((pt(42.0, -2.2)[0], pt(42.0, -2.2)[1]), "Flat Back + 0.8 mm × 45° Front Chamfer", fill=(70, 70, 70), font=f_note)

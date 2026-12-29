@@ -51,7 +51,7 @@ POST_X_CENTER = 14.0                  # Located at X = ±14.0 mm
 POST_LEN_X = 6.0                      # X = 11.0 -> 17.0 mm
 POST_Y_INNER = 8.8                    # 0.8 mm clearance/side over W_BAR = 16.0 mm
 POST_THICK_Y = 3.0                    # Y = 8.8 -> 11.8 mm
-Z_POST_TOP = 20.0                     # Engages toggle bar across 3/8", 1/2", and 5/8" drywall
+Z_POST_TOP = 27.0                     # Engages toggle bar across 8.5–24.0 mm ceilings (5.4 mm overlap on 20 mm)
 POST_CHAMFER = 2.0                    # 45 deg top inner lead-in funnels bar into channel (21.6 mm mouth)
 
 # Part 2: Rear Toggle Bar (captive #8-32 hex nut + self-centering screw funnel + X-locking bulge)
