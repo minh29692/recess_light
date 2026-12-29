@@ -16,22 +16,38 @@ Because **PLA** is stiff (`E ≈ 3200 MPa`) and creeps under sustained bending l
 4. **Universal Ceiling Thickness:** Works on **`8.5 mm` to `25.0 mm`** ceilings with generous spare thread (`8.4 mm` collar/boss height sets the hard minimum).
 5. **100% Support-Free FDM Printing:** All 3 parts print flat with zero supports (~`25 g` PLA total, ~40 minutes print time).
 
-### Required Off-the-Shelf Hardware (Home Depot / Hardware Store)
+---
+
+## 2. Screw & Nut Requirements
+
+### 2.1 Off-the-Shelf Hardware (Per Cover)
 | Item | Specification | Key Dimensions | Notes |
 | :--- | :--- | :--- | :--- |
-| **1× Machine Screw** | **`#8-32 × 1-1/2"` Round Head Square Drive** (Robertson `#2`) | Shaft `Ø4.17 mm` × `38.10 mm` long; Head `Ø7.85–8.2 mm` × `3.05 mm` tall | Zinc-plated or stainless steel. |
-| **1× Hex Nut** | **`#8-32` Machine Screw Hex Nut** | `8.73 mm` AF × `3.18 mm` thick | Use a **standard hex nut** (not a Nyloc lock nut) so it spins freely without stripping the PLA hex pocket. |
+| **1× Machine Screw** | **`#8-32 × 1-1/2"` Round Head Square Drive** *(Robertson `#2`)* | Shaft `Ø4.17 mm` × `38.10 mm` long; Head `Ø7.85–8.2 mm` × `≤3.05 mm` tall | Zinc-plated or stainless steel. Pan head (`≤3.05 mm` tall, `≤Ø8.5 mm`) also fits. Avoid flat/countersunk heads (must seat flat on the `Z = 7.0 mm` shelf). |
+| **1× Hex Nut** | **`#8-32` Standard Machine Screw Hex Nut** | `8.73 mm` across flats × `3.18 mm` thick | Use a **regular hex nut** (not a nylon-insert lock nut / Nyloc) so it threads smoothly without stripping the PLA hex pocket. |
+
+### 2.2 Screw Length Guide
+Because the screw head bears at `Z = 7.0 mm` and the top of the `#8-32` hex nut sits at `Z = T_ceiling + 8.2 mm`:
+- **Minimum shaft length for full nut engagement:** $L_{\min} = T_{\text{ceiling}} + 1.2\text{ mm}$
+- **Recommended shaft length (easy pre-threaded tilting through the `Ø58 mm` hole):** $L_{\text{rec}} \approx T_{\text{ceiling}} + 12\text{–}18\text{ mm}$
+
+| Ceiling Thickness | Min. Length (Full Nut) | Recommended Screw | Spare Thread Above Nut | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| **`10.0–12.7 mm`** | `14 mm` (`3/4"`) | **`#8-32 × 1-1/4"`** or **`1-1/2"`** | `+18–27 mm` | `1-1/2"` works universally |
+| **`16.0 mm`** | `18 mm` (`3/4"`) | **`#8-32 × 1-1/2"`** (`38.1 mm`) | `+20.9 mm` | Ideal for pre-threaded tilt |
+| **`20.0 mm`** *(your ceiling)* | `22 mm` (`1"`) | **`#8-32 × 1-1/2"`** (`38.1 mm`) | `+16.9 mm` | **`1"` (`25.4 mm`)** is minimum; **`1-1/4"` (`31.8 mm`)** or **`1-1/2"` (`38.1 mm`)** recommended |
+| **`25.0 mm`** | `27 mm` (`1-1/4"`) | **`#8-32 × 1-1/2"`** (`38.1 mm`) | `+11.9 mm` | `2"` (`50.8 mm`) also fits if cavity ≥`55 mm` deep |
 
 > [!IMPORTANT]
 > **Electrical & Building Code Safety:** Before sealing any former pot light opening, confirm that all wiring has been disconnected or properly terminated inside an accessible, code-compliant electrical junction box (per NEC/CEC, active wire splices must not be buried loose behind a non-accessible cover). This 3D-printed PLA cover is intended for **unheated, non-fire-rated residential ceilings** only.
 
 ---
 
-## 2. Parametric CAD Architecture
+## 3. Parametric CAD Architecture
 
 All faceplate features are concentric about the Z-axis (`X = 0, Y = 0`), with **`Z = 0`** at the **front visible ceiling face** (build plate plane) and **`+Z`** extending upward into the ceiling cavity.
 
-### 2.1 Primary Parameters
+### 3.1 Primary Parameters
 
 #### Target Opening & Hardware Clearances
 | Parameter | Symbol | Default Value | Notes |
@@ -67,7 +83,7 @@ All faceplate features are concentric about the Z-axis (`X = 0, Y = 0`), with **
 | Plug front disc diameter × thickness | `D_plug` × `t_plug` | `Ø11.8 mm` × `1.4 mm` | Sits dead-flush at `Z = 0` inside `Ø12.0 mm` well (`0.3 mm × 45°` front micro-chamfer) |
 | Press-fit hollow skirt | `D_skirt` × `H_skirt` | `Ø11.6 mm` × `1.8 mm` | Total plug height `3.2 mm` (`0.75 mm` clear of screw head); 3× `0.25 mm` crush-ribs @ `120°` (`Ø12.1 mm` effective grip for snug, zero-creep friction fit) |
 
-### 2.2 2D Engineering Drawings
+### 3.2 2D Engineering Drawings
 
 All three drawings are generated to scale by [scripts/generate_hole_cover_drawings.py](scripts/generate_hole_cover_drawings.py).
 
@@ -91,7 +107,7 @@ All three drawings are generated to scale by [scripts/generate_hole_cover_drawin
 
 ---
 
-## 3. Thread Stack-Up & Mechanical Verification
+## 4. Thread Stack-Up & Mechanical Verification
 
 With the `#8-32 × 1-1/2"` (`38.10 mm` shaft) screw head seated at **`Z = 7.0 mm`** (`5.4 mm` above the `Z = 1.6 mm` ceiling surface), the screw tip reaches **`Z = 45.10 mm`**:
 
@@ -108,13 +124,13 @@ With the `#8-32 × 1-1/2"` (`38.10 mm` shaft) screw head seated at **`Z = 7.0 mm
 
 ---
 
-## 4. Material & Recommended Print Settings (PLA)
+## 5. Material & Recommended Print Settings (PLA)
 
 All three parts are optimized for standard **PLA** (matte white recommended to match flat ceiling paint) and print **100% support-free** on a `0.4 mm` nozzle.
 
 | Setting | Part 1: Faceplate | Part 2: Toggle Bar | Part 3: Cosmetic Plug | Why |
 | :--- | :--- | :--- | :--- | :--- |
-| **STL File** | [hole_cover_faceplate.stl](output/hole_cover_faceplate.stl) | [hole_cover_toggle_bar.stl](output/hole_cover_toggle_bar.stl) | [hole_cover_plug.stl](output/hole_cover_plug.stl) | All 3 can be printed on one build plate (~`20 g`, ~35 min). |
+| **STL File** | [hole_cover_faceplate.stl](output/hole_cover_faceplate.stl) | [hole_cover_toggle_bar.stl](output/hole_cover_toggle_bar.stl) | [hole_cover_plug.stl](output/hole_cover_plug.stl) | All 3 can be printed on one build plate (~`25.8 g`, ~40 min). |
 | **Orientation** | **Front face down (`Z = 0`)** | **Flat on bottom (hex pocket UP)** | **Front face down (`Z = 0`)** | Textured PEI gives both visible faces a matching matte finish. |
 | **Layer Height** | **`0.20 mm`** *(or `0.16 mm`)* | **`0.20 mm`** | **`0.16 mm`** | `0.20 mm` matches the exact `0.20 mm` 2-layer step-bridge inside the screw well. |
 | **Walls / Perimeters** | `4` walls + **Arachne** | `4` walls | `3` walls | Makes the collar, ribs, and `2.5 mm` screw boss wall 100% solid. |
@@ -123,7 +139,7 @@ All three parts are optimized for standard **PLA** (matte white recommended to m
 
 ---
 
-## 5. Regenerating Drawings & 3D Models
+## 6. Regenerating Drawings & 3D Models
 
 ```bash
 source .venv/bin/activate
@@ -137,12 +153,12 @@ python3 scripts/hole_cover.py
 
 ---
 
-## 6. Assembly & Ceiling Installation
+## 7. Assembly & Ceiling Installation
 
 1. **Seat the `#8-32` Hex Nut:** Press the `#8-32` hex nut firmly into the hexagonal pocket on top of the toggle bar until flush. *(Optional: add a tiny dab of superglue or tape over the top if you want it permanently captive during future removals.)*
 2. **Pre-Thread the Screw:** Drop the `#8-32 × 1-1/2"` machine screw through the faceplate's recessed center hole and thread it ~3–4 turns into the toggle bar's captive nut so the bar hangs near the tip of the screw.
 3. **Insert Into Ceiling Hole:**
-   - Confirm electrical/wiring safety above the opening (see Section 1).
-   - Tilt the toggle bar ~`36°` and push it up through the `Ø58 mm` ceiling hole, then let it drop flat horizontally across the top of the drywall.
-4. **Tighten Flush:** Gently pull the faceplate down slightly so the toggle bar engages the drywall (preventing it from spinning), then tighten the `#8-32` screw with a **`#2` Robertson (square) screwdriver** until the tapered flange sits **snug and flush** against the ceiling. *(Do not over-torque—hand-snug is plenty.)*
+   - Confirm electrical/wiring safety above the opening (see Section 2).
+   - Tilt the toggle bar ~`36°` and push it up through the `Ø58 mm` ceiling hole, then let it drop flat horizontally across the top of the drywall between the 4× guide posts.
+4. **Tighten Flush:** Tighten the `#8-32` screw with a **`#2` Robertson (square) screwdriver** (the 4× guide posts prevent the toggle bar from spinning) until the flat-backed flange sits **snug and flush** against the ceiling. *(Do not over-torque—hand-snug is plenty.)*
 5. **Hide the Screw:** Press the flush **`Ø11.8 mm` cosmetic plug** into the center recess until completely flat with the faceplate. To remove later, pop the plug out with a small flathead or utility knife tip and unscrew.
