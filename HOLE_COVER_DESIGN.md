@@ -67,7 +67,7 @@ All faceplate features are concentric about the Z-axis (`X = 0, Y = 0`), with **
 | Recessed screw boss OD / ID | `D_boss_out` / `D_boss_in` | `Ø17.0 mm` / `Ø12.0 mm` | `2.5 mm` wall; `Ø12.0 mm` well fits `Ø8.2 mm` round head + `#2` Robertson screwdriver |
 | Screw bearing shelf Z-level | `Z_shelf` / `t_shelf` | `Z = 7.0 → 10.0 mm` (`3.0 mm`) | Hides `3.05 mm` screw head (`Z = 3.95 → 7.0 mm`), leaving `0.75 mm` air gap above the `3.2 mm` plug; uses 2-layer (`0.4 mm`) support-free step-bridge |
 | Radial stiffening ribs | `N_ribs` × `t_rib` | `4× @ 90°` × `1.6 mm` | Connects central boss to centering collar (`Z = 1.6 → 6.0 mm`) to prevent center bowing under screw tension |
-| Anti-rotation guide posts | `4×` (`6 × 3 mm`, `Z = 27.0`) | `17.6 mm` channel (`21.6 mm` mouth) | Located at `X = ±14.0 mm, Y = ±(8.8 → 11.8 mm)` with `2.0 mm × 45°` top inner lead-in chamfers; self-funnels the `16.0 mm` toggle bar into the channel and locks X/Y/rotation across `8.5–24.0 mm` ceilings (`5.4 mm` overlap on a `20.0 mm` ceiling) |
+| Anti-rotation guide posts | `4×` (`6.5 × 5.0 mm`, `Z = 27.0`) | `17.6 mm` channel (`21.6 mm` mouth) | Located at `X = ±(11.0 → 17.5 mm), Y = ±(8.8 → 13.8 mm)` with `45°` outer buttresses (`Y = ±19.2 mm` tied into collar below `Z = 9.6 mm`) and `2.0 mm × 45°` top lead-in chamfers; ~`1.16 N·m` anti-spin capacity across `8.5–24.0 mm` ceilings (`5.4 mm` overlap on `20.0 mm`) |
 
 #### Part 2 — Rear Toggle Bar (`output/hole_cover_toggle_bar.stl`)
 | Parameter | Symbol | Default Value | Notes |

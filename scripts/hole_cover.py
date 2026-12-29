@@ -46,11 +46,14 @@ RIB_COUNT = 4
 T_RIB = 1.6
 Z_RIB_TOP = 6.0
 
-# 4x Anti-Rotation Guide Posts flanking the 16.0 mm toggle bar (channel width = 17.6 mm)
-POST_X_CENTER = 14.0                  # Located at X = ±14.0 mm
-POST_LEN_X = 6.0                      # X = 11.0 -> 17.0 mm
+# 4x Reinforced Anti-Rotation Guide Posts flanking the 16.0 mm toggle bar (channel width = 17.6 mm, X-bay = 22.0 mm)
+POST_X_CENTER = 14.25                 # X = 11.0 -> 17.5 mm (keeps exact 22.0 mm X-bay)
+POST_LEN_X = 6.5
 POST_Y_INNER = 8.8                    # 0.8 mm clearance/side over W_BAR = 16.0 mm
-POST_THICK_Y = 3.0                    # Y = 8.8 -> 11.8 mm
+POST_THICK_Y = 5.0                    # Reinforced 5.0 mm upper thickness (Y = 8.8 -> 13.8 mm)
+POST_BUTTRESS_Y = 19.2                # 45 deg outer buttress base (fuses cleanly into R=25.8..27.8 collar)
+POST_BUTTRESS_Z_TOP = 15.0            # Buttress tapers out from Z = 15.0 -> 9.6 mm (~10x stronger in PLA)
+POST_BUTTRESS_Z_KNEE = 9.6
 Z_POST_TOP = 27.0                     # Engages toggle bar across 8.5–24.0 mm ceilings (5.4 mm overlap on 20 mm)
 POST_CHAMFER = 2.0                    # 45 deg top inner lead-in funnels bar into channel (21.6 mm mouth)
 
@@ -62,7 +65,7 @@ R_BAR_CORNER = 3.0
 BULGE_X = 19.6                        # Drops into 22.0 mm bay between X=±11.0 guide posts (±1.2 mm X lock)
 BULGE_Y = 20.4                        # Extends 1.4 mm/side past Y=±8.8 post inner faces
 BULGE_R = 3.0
-AF_NUT_PKT = 9.05                     # +0.32 mm clearance over 8.73 mm (11/32") #8-32 hex nut
+AF_NUT_PKT = 9.05                     # +0.32 mm clearance over 8.73 mm #8-32 hex nut
 H_NUT_PKT = 3.6                       # Recessed from top face (Z = 3.4 -> 7.0 mm)
 FUNNEL_DEPTH = 1.9                    # 45 deg conical screw lead-in on underside (Ø8.4 -> Ø4.6 mm)
 FUNNEL_R_BOT = R_SCREW_CLR + FUNNEL_DEPTH  # 4.2 mm (Ø8.4 mm entry mouth)
@@ -83,7 +86,7 @@ PLUG_RIB_WIDTH = 0.8
 
 def build_faceplate() -> Part:
     """Part 1: Flat-backed 1.6 mm ceiling faceplate with centering collar, radial ribs,
-    support-free #8-32 screw well, and 4x tapered anti-rotation guide posts."""
+    support-free #8-32 screw well, and 4x buttressed anti-rotation guide posts."""
     with BuildPart() as bp:
         # 1. Main revolved body: 1.6 mm flat-backed faceplate (0.8 mm x 45 deg front chamfer) + collar + central boss
         with BuildSketch(Plane.XZ):
@@ -126,19 +129,23 @@ def build_faceplate() -> Part:
                     Rectangle(R_COLLAR_IN - R_BOSS_OUT + 1.0, T_RIB)
         extrude(amount=Z_RIB_TOP - T_FACE)
 
-        # 4. 4x tapered anti-rotation guide posts flanking the 16.0 mm toggle bar (Y = ±8.8..11.8, X = ±14.0)
-        # Inner top edge has a 2.0 mm x 45 deg lead-in chamfer to self-funnel the toggle bar into the channel.
+        # 4. 4x reinforced anti-rotation guide posts flanking the 16.0 mm toggle bar
+        # Upper post: 6.5 x 5.0 mm (Y = ±8.8..13.8, X = ±11.0..17.5), plus 45 deg outer buttress
+        # widening to Y = ±19.2 mm below Z = 9.6 mm (fuses cleanly into the centering collar wall).
         for sx in (-1, 1):
             for sy in (-1, 1):
                 with BuildPart(mode=Mode.PRIVATE) as post_bp:
                     with BuildSketch(Plane.YZ.offset(sx * POST_X_CENTER)):
                         y_in = sy * POST_Y_INNER
                         y_out = sy * (POST_Y_INNER + POST_THICK_Y)
+                        y_but = sy * POST_BUTTRESS_Y
                         y_ch = sy * (POST_Y_INNER + POST_CHAMFER)
                         with BuildLine():
                             Polyline(
                                 (y_in, T_FACE - 0.2),
-                                (y_out, T_FACE - 0.2),
+                                (y_but, T_FACE - 0.2),
+                                (y_but, POST_BUTTRESS_Z_KNEE),
+                                (y_out, POST_BUTTRESS_Z_TOP),
                                 (y_out, Z_POST_TOP),
                                 (y_ch, Z_POST_TOP),
                                 (y_in, Z_POST_TOP - POST_CHAMFER),

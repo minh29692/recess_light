@@ -52,11 +52,12 @@ R_SCREW_CLR = D_SCREW_CLR / 2.0     # 2.3
 T_RIB = 1.6
 Z_RIB_TOP = 6.0
 
-# 4x Anti-Rotation Guide Posts flanking the 16.0 mm toggle bar (channel width = 17.6 mm)
-POST_X_CENTER = 14.0
-POST_LEN_X = 6.0
+# 4x Reinforced Anti-Rotation Guide Posts flanking the 16.0 mm toggle bar (channel width = 17.6 mm)
+POST_X_CENTER = 14.25
+POST_LEN_X = 6.5
 POST_Y_INNER = 8.8
-POST_THICK_Y = 3.0
+POST_THICK_Y = 5.0
+POST_BUTTRESS_Y = 19.2
 Z_POST_TOP = 27.0                   # Engages toggle bar across 8.5–24.0 mm ceilings (5.4 mm overlap on 20 mm)
 POST_CHAMFER = 2.0
 
@@ -544,10 +545,15 @@ def make_rear_plan():
             pts_rib.append(pt(rx * ca + ry * nx, rx * sa + ry * ny))
         draw.polygon(pts_rib, fill=(216, 223, 233), outline=(30, 35, 42), width=3)
 
-    # 4x Anti-Rotation Guide Posts flanking the 16.0 mm toggle bar channel (Y = ±8.8..11.8, X = ±11..17)
+    # 4x Reinforced Anti-Rotation Guide Posts + 45 deg Outer Buttresses (Y = ±8.8..13.8..19.2, X = ±11.0..17.5)
     for sx in (-1, 1):
         for sy in (-1, 1):
             px1, px2 = sorted([sx * (POST_X_CENTER - POST_LEN_X / 2), sx * (POST_X_CENTER + POST_LEN_X / 2)])
+            # Outer buttress footprint (lighter blue)
+            by1, by2 = sorted([sy * (POST_Y_INNER + POST_THICK_Y), sy * POST_BUTTRESS_Y])
+            b_tl, b_br = pt(px1, by2), pt(px2, by1)
+            draw.rectangle([b_tl[0], b_tl[1], b_br[0], b_br[1]], fill=(214, 228, 245), outline=(70, 115, 165), width=2)
+            # Upper 6.5 x 5.0 mm post (darker blue)
             py1, py2 = sorted([sy * POST_Y_INNER, sy * (POST_Y_INNER + POST_THICK_Y)])
             p_tl, p_br = pt(px1, py2), pt(px2, py1)
             draw.rectangle([p_tl[0], p_tl[1], p_br[0], p_br[1]], fill=(185, 206, 232), outline=(20, 75, 135), width=3)
