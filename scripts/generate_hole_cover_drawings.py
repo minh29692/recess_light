@@ -374,7 +374,7 @@ def make_cross_section():
     draw_dim_h(draw, pt(-L_BAR / 2, z_bar_top)[0], pt(L_BAR / 2, z_bar_top)[0], y0 - 27.5 * s, y0 - z_bar_top * s, y0 - z_bar_top * s, f"Rear Toggle Bar L = {L_BAR:.1f} mm (6.0 mm overlap/side)", f_dim, color=(20, 75, 135), text_above=True, text_offset=10)
 
     # Dimensions (Vertical)
-    draw_dim_v(draw, y0 - z_ceil_top * s, y0 - z_ceil_bot * s, pt(-49.5, 0)[0], pt(-drywall_ext, z_ceil_top)[0], pt(-drywall_ext, z_ceil_bot)[0], f'T = {T_CEILING_NOM:.1f} mm\n(fits 6–25 mm)', f_dim, color=(135, 95, 45), text_right=False, text_offset=12)
+    draw_dim_v(draw, y0 - z_ceil_top * s, y0 - z_ceil_bot * s, pt(-49.5, 0)[0], pt(-drywall_ext, z_ceil_top)[0], pt(-drywall_ext, z_ceil_bot)[0], f'T = {T_CEILING_NOM:.1f} mm\n(fits 8.5–25 mm)', f_dim, color=(135, 95, 45), text_right=False, text_offset=12)
     draw_dim_v(draw, y0 - T_FACE * s, y0, pt(-42.0, 0)[0], pt(-R_OD, T_FACE)[0], pt(-(R_OD - FRONT_CHAMFER), 0)[0], f"{T_FACE:.1f}", f_note, text_right=False, text_offset=8)
 
     z_tip = Z_SHELF_BOT + L_SCREW

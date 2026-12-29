@@ -13,8 +13,8 @@ Because **PLA** is stiff (`E ≈ 3200 MPa`) and creeps under sustained bending l
 1. **Zero PLA Flex / Zero Creep:** All clamping load is carried in compression by rigid PLA and steel threads—never bends or sags over time.
 2. **Clean, Hidden Fastener:** Low-profile matte faceplate (`Ø72.2 mm` OD, matching the original pot light trim ring in [MEASUREMENT.md](MEASUREMENT.md) with `7.1 mm` radial overlap) and a tiny **`Ø11.8 mm` flush press-fit center plug** that completely hides the screw head.
 3. **Blind Installation from Below:** The `70 mm` rear toggle bar threads onto the screw tip, tilts cleanly through the `Ø58 mm` hole (`~36°`), flattens behind the drywall, and tightens dead-flush with a `#2` Robertson (square) screwdriver.
-4. **Universal Ceiling Thickness:** Works on **`6 mm` to `25 mm` (`1/4"` to `1"`)** ceilings, covering `3/8"`, `1/2"`, and `5/8"` drywall with generous spare thread.
-5. **100% Support-Free FDM Printing:** All 3 parts print flat with zero supports (~`21 g` PLA total, ~35 minutes print time).
+4. **Universal Ceiling Thickness:** Works on **`8.5 mm` to `25 mm` (`3/8"` to `1"`)** ceilings, covering `3/8"`, `1/2"`, and `5/8"` drywall with generous spare thread (`8.4 mm` collar/boss height sets the hard minimum).
+5. **100% Support-Free FDM Printing:** All 3 parts print flat with zero supports (~`25 g` PLA total, ~40 minutes print time).
 
 ### Required Off-the-Shelf Hardware (Home Depot / Hardware Store)
 | Item | Specification | Key Dimensions | Notes |
@@ -37,7 +37,7 @@ All faceplate features are concentric about the Z-axis (`X = 0, Y = 0`), with **
 | Parameter | Symbol | Default Value | Notes |
 | :--- | :--- | :---: | :--- |
 | Ceiling hole diameter | `D_hole` | `58.0 mm` | Tolerates `56.5–59.5 mm` (`±1.5 mm`) drywall cuts |
-| Supported ceiling thickness | `T_ceiling` | `6.0–25.0 mm` | Nominal `12.7 mm` (`1/2"` drywall); covers `3/8"`, `1/2"`, `5/8"`, and `1"` panels |
+| Supported ceiling thickness | `T_ceiling` | `8.5–25.0 mm` | Nominal `12.7 mm` (`1/2"` drywall); covers `3/8"`, `1/2"`, `5/8"`, and `1"` panels (hard min `8.4 mm` set by collar/boss height) |
 | Screw clearance hole | `D_screw_clr` | `4.6 mm` | `+0.43 mm` clearance over `Ø4.17 mm` `#8-32` screw |
 | Captive hex nut pocket | `AF_nut_pkt` × `H_nut_pkt` | `9.05 mm` AF × `3.6 mm` | `+0.32 mm` FDM clearance over `8.73 mm` `#8-32` hex nut (anti-rotation locked) |
 
