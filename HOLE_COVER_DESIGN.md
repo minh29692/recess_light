@@ -156,9 +156,13 @@ python3 scripts/hole_cover.py
 ## 7. Assembly & Ceiling Installation
 
 1. **Seat the `#8-32` Hex Nut:** Press the `#8-32` hex nut firmly into the hexagonal pocket on top of the toggle bar until flush. *(Optional: add a tiny dab of superglue or tape over the top if you want it permanently captive during future removals.)*
-2. **Pre-Thread the Screw:** Drop the `#8-32 × 1-1/2"` machine screw through the faceplate's recessed center hole and thread it ~3–4 turns into the toggle bar's captive nut so the bar hangs near the tip of the screw.
-3. **Insert Into Ceiling Hole:**
+2. **Pre-Thread the Screw (Important):** Drop the `#8-32 × 1-1/2"` machine screw through the faceplate's `Ø4.6 mm` center clearance hole and thread it **~3–4 turns** into the toggle bar's captive nut so the bar hangs near the tip of the screw. *(Do not insert an unthreaded toggle bar into the ceiling first—pushing a screw up against a loose `10 g` bar would lift it off the ceiling.)*
+3. **Tilt Toggle Bar Through the Ceiling Hole:**
    - Confirm electrical/wiring safety above the opening (see Section 2).
-   - Tilt the toggle bar ~`36°` and push it up through the `Ø58 mm` ceiling hole, then let it drop flat horizontally across the top of the drywall between the 4× guide posts.
-4. **Tighten Flush:** Tighten the `#8-32` screw with a **`#2` Robertson (square) screwdriver** (the 4× guide posts prevent the toggle bar from spinning) until the flat-backed flange sits **snug and flush** against the ceiling. *(Do not over-torque—hand-snug is plenty.)*
-5. **Hide the Screw:** Press the flush **`Ø11.8 mm` cosmetic plug** into the center recess until completely flat with the faceplate. To remove later, pop the plug out with a small flathead or utility knife tip and unscrew.
+   - Tilt the toggle bar `~36°` up through the `Ø58 mm` ceiling hole, then let it drop flat horizontally across the top of the `20 mm` ceiling.
+4. **Slide the Faceplate Up *Without* Pushing the Screw Up:**
+   - Hold the faceplate and slide it straight up against the ceiling while **letting the screw hang `~15 mm` below the faceplate** (it slides freely through the `Ø4.6 mm` clearance bore).
+   - This keeps the toggle bar resting flat on top of the ceiling (`Z = 21.6 mm`) so it drops cleanly into the **`Z = 27.0 mm` guide posts** (locking X, Y, and rotation).
+5. **Drive Clockwise Until Flush:**
+   - Place a manual **`#2` Robertson (square) screwdriver** on the hanging screw head and turn clockwise with very light upward pressure (don't shove the screw up). The threads will **pull the screw head straight up into the `Ø12 mm` well** while the 4× guide posts hold the toggle bar locked flat against the ceiling until the flange sits **snug and flush**. *(Hand-snug only—skip impact drivers.)*
+6. **Hide the Screw:** Press the flush **`Ø11.8 mm` cosmetic plug** into the center recess until completely flat with the faceplate. To remove later, pop the plug out with a small flathead or utility knife tip and unscrew.
