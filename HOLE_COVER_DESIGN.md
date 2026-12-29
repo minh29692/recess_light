@@ -53,9 +53,9 @@ All faceplate features are concentric about the Z-axis (`X = 0, Y = 0`), with **
 | Parameter | Symbol | Default Value | Notes |
 | :--- | :--- | :---: | :--- |
 | Ceiling hole diameter | `D_hole` | `58.0 mm` | Tolerates `56.5–59.5 mm` (`±1.5 mm`) drywall cuts |
-| Supported ceiling thickness | `T_ceiling` | `8.5–25.0 mm` | Covers `9.5–25.0 mm` ceilings (hard min `8.4 mm` set by collar/boss height) |
-| Screw clearance hole | `D_screw_clr` | `4.6 mm` | `+0.43 mm` clearance over `Ø4.17 mm` `#8-32` screw |
-| Captive hex nut pocket | `AF_nut_pkt` × `H_nut_pkt` | `9.05 mm` AF × `3.6 mm` | `+0.32 mm` FDM clearance over `8.73 mm` `#8-32` hex nut (anti-rotation locked) |
+| Supported ceiling thickness | `T_ceiling` | `9.0–25.0 mm` | Covers `9.5–25.0 mm` ceilings (hard min `8.9 mm` set by `Z = 10.5 mm` boss top) |
+| Screw clearance hole | `D_screw_clr` | `5.0 mm` | `+0.83 mm` clearance over `Ø4.17 mm` `#8-32` screw (zero thread drag) |
+| Side-entry captive nut slot | `AF_nut_slot` × `H_nut_slot` | `8.95 mm` × `3.5 mm` | `+0.22 mm` snug horizontal trap over `8.73 × 3.18 mm` `#8-32` hex nut (closed `1.7 mm` roof — cannot pop out!) |
 
 #### Part 1 — Ceiling Faceplate (`output/hole_cover_faceplate.stl`)
 | Parameter | Symbol | Default Value | Notes |
@@ -64,18 +64,19 @@ All faceplate features are concentric about the Z-axis (`X = 0, Y = 0`), with **
 | Faceplate thickness | `t_face` | `1.6 mm` | Thin, flush, 100% opaque disc (`8` layers @ `0.20 mm`); **100% flat back** presses dead-flush against drywall |
 | Front outer edge chamfer | `C_front` | `0.8 mm × 45°` | Visible front-side chamfer softens edge shadow and prints cleanly face-down with zero supports |
 | Centering collar OD / ID / height | `D_collar` / `H_collar` | `Ø55.6` / `Ø51.6` × `8.4 mm` | `1.2 mm`/side clearance in `Ø58 mm` hole (`Z = 1.6 → 10.0 mm`, `1.0 mm × 45°` top chamfer) |
-| Recessed screw boss OD / ID | `D_boss_out` / `D_boss_in` | `Ø17.0 mm` / `Ø12.0 mm` | `2.5 mm` wall; `Ø12.0 mm` well fits `Ø8.2 mm` round head + `#2` Robertson screwdriver |
-| Screw bearing shelf Z-level | `Z_shelf` / `t_shelf` | `Z = 7.0 → 10.0 mm` (`3.0 mm`) | Hides `3.05 mm` screw head (`Z = 3.95 → 7.0 mm`), leaving `0.75 mm` air gap above the `3.2 mm` plug; uses 2-layer (`0.4 mm`) support-free step-bridge |
-| Radial stiffening ribs | `N_ribs` × `t_rib` | `4× @ 90°` × `1.6 mm` | Connects central boss to centering collar (`Z = 1.6 → 6.0 mm`) to prevent center bowing under screw tension |
-| Anti-rotation guide posts | `4×` (`6.5 × 5.0 mm`, `Z = 27.0`) | `17.6 mm` channel (`21.6 mm` mouth) | Located at `X = ±(11.0 → 17.5 mm), Y = ±(8.8 → 13.8 mm)` with `45°` outer buttresses (`Y = ±19.2 mm` tied into collar below `Z = 9.6 mm`) and `2.0 mm × 45°` top lead-in chamfers; ~`1.16 N·m` anti-spin capacity across `8.5–24.0 mm` ceilings (`5.4 mm` overlap on `20.0 mm`) |
+| Reinforced screw boss OD / ID | `D_boss_out` / `D_boss_in` | `Ø20.0 mm` / `Ø12.0 mm` | Heavy `4.0 mm` wall; `Ø12.0 mm` well fits `#8-32` round head + `#2` Robertson screwdriver |
+| `45°` conical screw seat | `Z_cone` / `Z_boss_top` | `Z = 5.0 → 8.5 mm` / `10.5 mm` | Replaces the weak horizontal bridge with a **100% solid `45°` internal cone** (`#8-32` `Ø8.0 mm` head seats at `Z = 7.0 mm`, leaving `0.75 mm` air gap above the `3.2 mm` plug) |
+| Full-height radial stiffening ribs | `N_ribs` × `t_rib` | `4× @ 90°` × `2.0 mm` | Extends full height (`Z = 1.6 → 10.0 mm`) to tie the top of the screw boss directly into the collar & faceplate |
+| Hidden alignment notches | `2× @ 0°, 180°` | `1.2 × 0.8 mm` | Tiny V-notches on the front rim of the `Ø12.0 mm` well showing the toggle-bar channel direction from below (hidden once plug is installed) |
+| Reinforced peaked guide posts | `4×` (`6.5 × 5.0 mm`, `Z = 27.0`) | `17.6 mm` channel | Located at `X = ±(11.0 → 17.5 mm), Y = ±(8.8 → 13.8 mm)` with `45°` outer buttresses (`Y = ±19.2 mm` fused into collar) and **`45°` peaked ridge tips** (`Z = 24.5 → 27.0 mm`) so the bar cannot perch flat on top; `~1.16 N·m` anti-spin capacity (`9.0–24.0 mm` ceilings) |
 
 #### Part 2 — Rear Toggle Bar (`output/hole_cover_toggle_bar.stl`)
 | Parameter | Symbol | Default Value | Notes |
 | :--- | :--- | :---: | :--- |
-| Toggle bar length × width × height | `L_bar` × `W_bar` × `H_bar` | `70.0 × 16.0 × 7.0 mm` | `6.0 mm` solid drywall overlap per side; `3.0 mm` corner fillets; tilts cleanly through `Ø58 mm` hole at `~36°` |
-| Central X-locking bulge | `B_x` × `B_y` | `19.6 × 20.4 mm` (`R = 3.0`) | Drops into the `22.0 mm` bay between the left (`X = -11`) and right (`X = +11`) guide posts, locking **X within `±1.2 mm`** and **Y within `±0.8 mm`** so the `#8-32` screw always lands inside the `Ø8.4 mm` funnel (`±2.1 mm` capture radius) |
-| Captive `#8-32` hex pocket | `AF_nut_pkt` × `H_nut_pkt` | `9.05 mm` AF × `3.6 mm` deep | Recessed into top face (`Z = 3.4 → 7.0 mm`), leaving a `1.5 mm` solid flat bearing shelf directly below the nut |
-| Conical screw-guide funnel | `D_funnel` × `H_funnel` | `Ø8.4 → Ø4.6 mm` (`45°`, `1.9 mm` deep) | Built into the underside of the toggle bar (`Z = 0 → 1.9 mm`, prints 100% support-free); automatically self-centers the `#8-32` screw tip straight into the captive hex nut |
+| Toggle bar length × width × height | `L_bar` × `W_bar` × `H_bar` | `70.0 × 16.0 × 7.2 mm` | `6.0 mm` solid drywall overlap per side (`70 mm` kept so it cannot slip back through chipped edges) |
+| Central X-locking bulge | `B_x` × `B_y` | `19.6 × 20.4 mm` (`R = 3.0`) | Drops into the `22.0 mm` bay between the left (`X = -11`) and right (`X = +11`) guide posts, locking **X within `±1.2 mm`** and **Y within `±0.8 mm`** |
+| Side-entry captive `#8-32` nut trap | `8.95 × 3.5 mm` (`Z = 2.0 → 5.5`) | `1.7 mm` solid roof above | Nut slides in from the `+Y` side; once the screw is threaded through, it is **physically impossible for the nut to pop out** while tilting into the ceiling |
+| Conical screw-guide funnel | `D_funnel` × `H_funnel` | `Ø9.0 → Ø5.0 mm` (`45°`, `2.0 mm` deep) | Built into the underside (`Z = 0 → 2.0 mm`, prints 100% support-free); self-centers the `#8-32` screw straight into the captive nut |
 
 #### Part 3 — Flush Cosmetic Center Plug (`output/hole_cover_plug.stl`)
 | Parameter | Symbol | Default Value | Notes |
@@ -91,19 +92,19 @@ All three drawings are generated to scale by [scripts/generate_hole_cover_drawin
 
 ![Section A-A installed diametral cross-section](asset/hole_cover_cross_section.png)
 
-*Full assembled cover installed in a `20.0 mm` ceiling (`Ø58.0 mm` hole), showing the flat-backed `1.6 mm` thin faceplate (`Ø72.2 mm` OD with `0.8 mm × 45°` front chamfer), `Ø55.6 mm` centering collar, `4×` anti-rotation guide posts (`Z = 27.0 mm`, `5.4 mm` overlap with toggle bar), recessed `Ø12.0 mm` screw well with `3.0 mm` bearing shelf, `#8-32 × 1-1/2"` round head screw (`+16.9 mm` spare thread above nut), `70.0 × 16.0 × 7.0 mm` rear toggle bar with `45°` conical screw funnel and captive `#8-32` hex nut, and the flush `Ø11.8 mm` cosmetic plug hiding the screw head.*
+*Full assembled cover installed in a `20.0 mm` ceiling (`Ø58.0 mm` hole), showing the flat-backed `1.6 mm` thin faceplate (`Ø72.2 mm` OD), `Ø55.6 mm` centering collar, `4×` peaked guide posts (`Z = 27.0 mm`), reinforced `Ø20.0 mm` boss with `45°` conical screw seat and full-height `Z = 10.0 mm` ribs, `#8-32 × 1-1/2"` screw (`+18.3 mm` spare thread above nut), `70.0 × 16.0 × 7.2 mm` toggle bar with closed-roof side-entry nut trap, and flush `Ø11.8 mm` cosmetic plug.*
 
-**2. Detail B: Recessed Screw Well, Support-Free Bridge & Flush Plug (`hole_cover_screw_detail.png`)**
+**2. Detail B: Reinforced `45°` Conical Screw Well & Flush Plug (`hole_cover_screw_detail.png`)**
 
-![Detail B recessed screw well and flush plug](asset/hole_cover_screw_detail.png)
+![Detail B reinforced conical screw well and flush plug](asset/hole_cover_screw_detail.png)
 
-*Zoomed section of the central boss (`Z = 0 → 10.0 mm`) showing the `#8-32` round head (`Ø8.0 × 3.05 mm`) seated against the `3.0 mm` solid bearing shelf (`Z = 7.0 → 10.0 mm`), the 2-layer (`0.4 mm`) support-free step-bridge, the `0.75 mm` air clearance gap, and the `Ø11.8 mm` flush plug with 3× crush-ribs.*
+*Zoomed section of the `Ø20.0 mm` central boss showing the `#8-32` round head (`Ø8.0 × 3.05 mm`) seated at `Z = 7.0 mm` on the solid `45°` internal conical taper (`Z = 5.0 → 8.5 mm`, zero bridge delamination risk), `0.75 mm` air gap, and `Ø11.8 mm` flush plug with 3× crush-ribs.*
 
 **3. Rear Orthographic Plan View & Toggle Bar Detail (`hole_cover_rear_plan.png`)**
 
 ![Rear orthographic plan view and toggle bar](asset/hole_cover_rear_plan.png)
 
-*Left: Ceiling-side plan view of the flat-backed faceplate showing the `Ø72.2 mm` outer perimeter, `Ø58.0 mm` hole reference, `Ø55.6 mm` centering collar, 4× radial stiffening ribs, 4× anti-rotation guide posts (`17.6 mm` channel), and `Ø17.0 mm` central boss. Right: Top & side views of the `70.0 × 16.0 × 7.0 mm` rear toggle bar showing its captive `9.05 mm` AF `#8-32` hex nut pocket and `45°` conical screw-guide funnel (`Ø8.4 → Ø4.6 mm`).*
+*Left: Ceiling-side plan view showing the `Ø72.2 mm` faceplate, `Ø55.6 mm` collar, `4×` full-height `2.0 mm` radial ribs, `4×` peaked buttressed guide posts (`17.6 mm` channel), and `Ø20.0 mm` boss. Right: Top & side section views of the `70.0 × 16.0 × 7.2 mm` toggle bar showing the side-entry captive `#8-32` hex nut trap (`1.7 mm` solid roof) and `45°` conical screw funnel (`Ø9.0 → Ø5.0 mm`).*
 
 ---
 
@@ -113,14 +114,13 @@ With the `#8-32 × 1-1/2"` (`38.10 mm` shaft) screw head seated at **`Z = 7.0 mm
 
 | Ceiling Thickness | Top of Ceiling (`Z`) | Captive Nut Position (`Z`) | Spare Thread Above Nut | Fit Status |
 | :--- | :---: | :---: | :---: | :---: |
-| **`10.0 mm` Drywall** | `11.6 mm` | `15.0 → 18.2 mm` | `+26.9 mm` | 100% full engagement |
-| **`12.7 mm` Drywall** | `14.3 mm` | `17.7 → 20.9 mm` | `+24.2 mm` | 100% full engagement |
-| **`16.0 mm` Drywall** | `17.6 mm` | `21.0 → 24.2 mm` | `+20.9 mm` | 100% full engagement |
-| **`20.0 mm` Ceiling** | `21.6 mm` | `25.0 → 28.2 mm` | `+16.9 mm` | 100% full engagement |
-| **`25.0 mm` Ceiling** | `26.6 mm` | `30.0 → 33.2 mm` | `+11.9 mm` | 100% full engagement |
+| **`10.0 mm` Drywall** | `11.6 mm` | `13.6 → 16.8 mm` | `+28.3 mm` | 100% full engagement |
+| **`12.7 mm` Drywall** | `14.3 mm` | `16.3 → 19.5 mm` | `+25.6 mm` | 100% full engagement |
+| **`16.0 mm` Drywall** | `17.6 mm` | `19.6 → 22.8 mm` | `+22.3 mm` | 100% full engagement |
+| **`20.0 mm` Ceiling** | `21.6 mm` | `23.6 → 26.8 mm` | `+18.3 mm` | 100% full engagement |
+| **`25.0 mm` Ceiling** | `26.6 mm` | `28.6 → 31.8 mm` | `+13.3 mm` | 100% full engagement |
 
-- **Load Path:** Tightening the `#8-32` screw pulls the `70.0 mm` toggle bar flat against the upper drywall surface and transfers compressive clamping load through the `3.0 mm` bearing shelf and 4× radial stiffening ribs into the faceplate perimeter—zero cantilever bending in PLA and **zero creep over time**.
-- **Support-Free Counterbore:** Instead of printing a floating circular `Ø4.6 mm` hole over a `Ø12.0 mm` void (which would sag without supports), the CAD model cuts a standard 2-layer (`0.2 mm` × 2) sequential bridge (`4.6 × 12.0 mm` slot → `4.6 × 4.6 mm` square → `Ø4.6 mm` circle) directly below the bearing shelf so it bridges cleanly in PLA with zero supports and zero post-processing.
+- **Zero Bridge Delamination:** Replacing the flat bridged shelf with a **`45°` internal conical taper (`Z = 5.0 → 8.5 mm`)** + `Ø20.0 mm` boss (`4.0 mm` wall) + full-height `Z = 10.0 mm` radial ribs eliminates the single-layer Z-tension failure mode while printing **100% support-free**.
 
 ---
 
@@ -130,12 +130,13 @@ All three parts are optimized for standard **PLA** (matte white recommended to m
 
 | Setting | Part 1: Faceplate | Part 2: Toggle Bar | Part 3: Cosmetic Plug | Why |
 | :--- | :--- | :--- | :--- | :--- |
-| **STL File** | [hole_cover_faceplate.stl](output/hole_cover_faceplate.stl) | [hole_cover_toggle_bar.stl](output/hole_cover_toggle_bar.stl) | [hole_cover_plug.stl](output/hole_cover_plug.stl) | All 3 can be printed on one build plate (~`25.8 g`, ~40 min). |
-| **Orientation** | **Front face down (`Z = 0`)** | **Flat on bottom (hex pocket UP)** | **Front face down (`Z = 0`)** | Textured PEI gives both visible faces a matching matte finish. |
-| **Layer Height** | **`0.20 mm`** *(or `0.16 mm`)* | **`0.20 mm`** | **`0.16 mm`** | `0.20 mm` matches the exact `0.20 mm` 2-layer step-bridge inside the screw well. |
-| **Walls / Perimeters** | `4` walls + **Arachne** | `4` walls | `3` walls | Makes the collar, ribs, and `2.5 mm` screw boss wall 100% solid. |
+| **STL File** | [hole_cover_faceplate.stl](output/hole_cover_faceplate.stl) | [hole_cover_toggle_bar.stl](output/hole_cover_toggle_bar.stl) | [hole_cover_plug.stl](output/hole_cover_plug.stl) | All 3 can be printed on one build plate (~`31 g`, ~45 min). |
+| **Orientation** | **Front face down (`Z = 0`)** | **Flat on bottom (`Z = 0` funnel down)** | **Front face down (`Z = 0`)** | Textured PEI gives both visible faces a matching matte finish. |
+| **Layer Height** | **`0.20 mm`** *(or `0.16 mm`)* | **`0.20 mm`** | **`0.16 mm`** | Smooth `45°` conical seat and clean `8.95 mm` nut-trap roof bridge. |
+| **Walls / Perimeters** | `4` walls + **Arachne** | `4` walls | `3` walls | Makes the collar, ribs, boss wall, and guide posts 100% solid. |
+| **Nozzle Temp** | **`215–220 °C`** *(+5 °C warmer)* | `215–220 °C` | `205–210 °C` | Maximizes PLA Z-layer adhesion on the boss and guide posts. |
 | **Infill** | `25%` Gyroid | `40%` Gyroid | `20%` Gyroid | Solid screw bearing strength without wasting filament. |
-| **Supports** | **None (Disabled)** | **None (Disabled)** | **None (Disabled)** | Internal 2-layer step-bridge prints cleanly without supports. |
+| **Supports** | **None (Disabled)** | **None (Disabled)** | **None (Disabled)** | `45°` conical well and `8.95 mm` nut-trap roof print cleanly without supports. |
 
 ---
 
@@ -155,14 +156,14 @@ python3 scripts/hole_cover.py
 
 ## 7. Assembly & Ceiling Installation
 
-1. **Seat the `#8-32` Hex Nut:** Press the `#8-32` hex nut firmly into the hexagonal pocket on top of the toggle bar until flush. *(Optional: add a tiny dab of superglue or tape over the top if you want it permanently captive during future removals.)*
-2. **Pre-Thread the Screw (Important):** Drop the `#8-32 × 1-1/2"` machine screw through the faceplate's `Ø4.6 mm` center clearance hole and thread it **~3–4 turns** into the toggle bar's captive nut so the bar hangs near the tip of the screw. *(Do not insert an unthreaded toggle bar into the ceiling first—pushing a screw up against a loose `10 g` bar would lift it off the ceiling.)*
-3. **Tilt Toggle Bar Through the Ceiling Hole:**
+1. **Slide the `#8-32` Hex Nut Into the Side Trap:** Push the `#8-32` hex nut straight into the side slot on the toggle bar until it bottoms out concentric with the `Ø5.0 mm` hole.
+2. **Pre-Thread the Screw (Important):** Drop the `#8-32 × 1-1/2"` machine screw through the faceplate's `Ø5.0 mm` center clearance hole and thread it **~3–4 turns** into the captive `#8-32` nut. Once threaded, the nut is **100% trapped** and cannot pop out.
+3. **Align & Tilt Toggle Bar Through the Ceiling Hole:**
    - Confirm electrical/wiring safety above the opening (see Section 2).
-   - Tilt the toggle bar `~36°` up through the `Ø58 mm` ceiling hole, then let it drop flat horizontally across the top of the `20 mm` ceiling.
+   - Line up the toggle bar with the **two hidden alignment notches** inside the `Ø12.0 mm` screw well, tilt the bar steeply (`~60–70°`), push it up through the `Ø58 mm` ceiling hole, and let it drop flat horizontally across the top of the `20 mm` ceiling.
 4. **Slide the Faceplate Up *Without* Pushing the Screw Up:**
-   - Hold the faceplate and slide it straight up against the ceiling while **letting the screw hang `~15 mm` below the faceplate** (it slides freely through the `Ø4.6 mm` clearance bore).
-   - This keeps the toggle bar resting flat on top of the ceiling (`Z = 21.6 mm`) so it drops cleanly into the **`Z = 27.0 mm` guide posts** (locking X, Y, and rotation).
+   - Slide the faceplate straight up against the ceiling while **letting the screw hang `~15 mm` below the faceplate** (keeps the toggle bar resting flat on the ceiling so it drops cleanly between the `Z = 27.0 mm` peaked guide posts).
+   - *Feel check:* If the faceplate stops `~5 mm` shy of the ceiling before tightening, gently twist the faceplate by hand until you feel it drop flush onto the ceiling (bar seated in the channel).
 5. **Drive Clockwise Until Flush:**
-   - Place a manual **`#2` Robertson (square) screwdriver** on the hanging screw head and turn clockwise with very light upward pressure (don't shove the screw up). The threads will **pull the screw head straight up into the `Ø12 mm` well** while the 4× guide posts hold the toggle bar locked flat against the ceiling until the flange sits **snug and flush**. *(Hand-snug only—skip impact drivers.)*
-6. **Hide the Screw:** Press the flush **`Ø11.8 mm` cosmetic plug** into the center recess until completely flat with the faceplate. To remove later, pop the plug out with a small flathead or utility knife tip and unscrew.
+   - Place a manual **`#2` Robertson (square) screwdriver** on the hanging screw head and turn clockwise with light upward pressure until the flange sits **snug and flush**. *(Hand-snug only—skip impact drivers.)*
+6. **Hide the Screw:** Press the flush **`Ø11.8 mm` cosmetic plug** into the center recess until completely flat with the faceplate (hiding both the screw head and the alignment notches).

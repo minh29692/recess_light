@@ -2,8 +2,10 @@
 """Parametric 3D CAD generator for the 58 mm PLA ceiling hole cover (#8-32 x 1-1/2" hidden screw).
 
 Generates 100% support-free STL & STEP files in output/:
-  - output/hole_cover_faceplate.stl / .step   (Part 1: Ø72.2 mm flat-backed faceplate + 4x anti-spin guide posts)
-  - output/hole_cover_toggle_bar.stl / .step  (Part 2: 70 x 16 x 7 mm toggle bar + conical screw funnel + #8-32 nut pocket)
+  - output/hole_cover_faceplate.stl / .step   (Part 1: Ø72.2 mm flat-backed faceplate, 45° conical screw well,
+                                               full-height ribs, 4x peaked buttressed guide posts, alignment marks)
+  - output/hole_cover_toggle_bar.stl / .step  (Part 2: 70 x 20.4 x 7.2 mm toggle bar with side-entry captive
+                                               #8-32 nut trap and 45° underside screw funnel)
   - output/hole_cover_plug.stl / .step        (Part 3: Ø11.8 mm flush press-fit cosmetic plug)
   - output/hole_cover_all_parts.stl           (All 3 parts laid out flat on Z=0 for single-plate printing)
 """
@@ -28,47 +30,48 @@ R_COLLAR_OUT = D_COLLAR / 2.0         # 27.8 mm (1.2 mm/side clearance in Ø58 m
 T_COLLAR = 2.0
 R_COLLAR_IN = R_COLLAR_OUT - T_COLLAR  # 25.8 mm
 H_COLLAR = 8.4
-Z_COLLAR_TOP = T_FACE + H_COLLAR      # 10.0 mm (flush with central boss top)
+Z_COLLAR_TOP = T_FACE + H_COLLAR      # 10.0 mm
 COLLAR_CHAMFER = 1.0
 
-D_BOSS_OUT = 17.0
-R_BOSS_OUT = D_BOSS_OUT / 2.0         # 8.5 mm
+# Reinforced Central Screw Boss — 45 deg internal conical seat (NO weak horizontal bridge!)
+D_BOSS_OUT = 20.0                     # Widened 4.0 mm wall around Ø12.0 mm well
+R_BOSS_OUT = D_BOSS_OUT / 2.0         # 10.0 mm
 D_BOSS_IN = 12.0
 R_BOSS_IN = D_BOSS_IN / 2.0           # 6.0 mm (fits #8-32 round head + #2 Robertson bit)
-Z_SHELF_BOT = 7.0                     # Screw bearing plane (5.4 mm above ceiling surface)
-T_SHELF = 3.0
-Z_SHELF_TOP = Z_SHELF_BOT + T_SHELF   # 10.0 mm
-D_SCREW_CLR = 4.6                     # Clears Ø4.17 mm #8-32 screw
-R_SCREW_CLR = D_SCREW_CLR / 2.0       # 2.3 mm
-STEP_LAYER_H = 0.20                   # 2-layer support-free counterbore bridge
+D_SCREW_CLR = 5.0                     # Generous +0.83 mm clearance over Ø4.17 mm #8-32 screw (zero drag)
+R_SCREW_CLR = D_SCREW_CLR / 2.0       # 2.5 mm
+Z_CONE_START = 5.0                    # 45 deg cone tapers R=6.0 -> R=2.5 over Z=5.0 -> 8.5 mm
+Z_CONE_END = Z_CONE_START + (R_BOSS_IN - R_SCREW_CLR)  # 8.5 mm (#8-32 Ø8.0 head seats at Z = 7.0 mm!)
+Z_BOSS_TOP = 10.5                     # 2.0 mm solid top collar above cone (hard min ceiling = 9.0 mm)
 
 RIB_COUNT = 4
-T_RIB = 1.6
-Z_RIB_TOP = 6.0
+T_RIB = 2.0                           # Beefed-up 2.0 mm ribs extending FULL height to Z = 10.0 mm
+Z_RIB_TOP = 10.0                      # Ties top of screw boss directly into faceplate & collar!
 
-# 4x Reinforced Anti-Rotation Guide Posts flanking the 16.0 mm toggle bar (channel width = 17.6 mm, X-bay = 22.0 mm)
-POST_X_CENTER = 14.25                 # X = 11.0 -> 17.5 mm (keeps exact 22.0 mm X-bay)
+# 4x Reinforced Peaked Anti-Rotation Guide Posts (channel width = 17.6 mm, X-bay = 22.0 mm)
+POST_X_CENTER = 14.25                 # X = 11.0 -> 17.5 mm
 POST_LEN_X = 6.5
 POST_Y_INNER = 8.8                    # 0.8 mm clearance/side over W_BAR = 16.0 mm
-POST_THICK_Y = 5.0                    # Reinforced 5.0 mm upper thickness (Y = 8.8 -> 13.8 mm)
-POST_BUTTRESS_Y = 19.2                # 45 deg outer buttress base (fuses cleanly into R=25.8..27.8 collar)
-POST_BUTTRESS_Z_TOP = 15.0            # Buttress tapers out from Z = 15.0 -> 9.6 mm (~10x stronger in PLA)
+POST_THICK_Y = 5.0                    # Full 5.0 mm upper thickness (Y = 8.8 -> 13.8 mm)
+POST_BUTTRESS_Y = 19.2                # 45 deg outer buttress base (fuses cleanly into collar)
+POST_BUTTRESS_Z_TOP = 15.0
 POST_BUTTRESS_Z_KNEE = 9.6
-Z_POST_TOP = 27.0                     # Engages toggle bar across 8.5–24.0 mm ceilings (5.4 mm overlap on 20 mm)
-POST_CHAMFER = 2.0                    # 45 deg top inner lead-in funnels bar into channel (21.6 mm mouth)
+Z_POST_TOP = 27.0                     # 5.4 mm overlap on 20.0 mm ceiling (works 9.0–24.0 mm)
+POST_PEAK_H = 2.5                     # Top 2.5 mm tapers at 45 deg on both Y faces to a sharp ridge (no flat perch!)
 
-# Part 2: Rear Toggle Bar (captive #8-32 hex nut + self-centering screw funnel + X-locking bulge)
-L_BAR = 70.0                          # 6.0 mm overlap/side past Ø58 mm hole
+# Part 2: Rear Toggle Bar (70 mm KEPT + side-entry captive #8-32 nut trap + 45 deg screw funnel)
+L_BAR = 70.0                          # 6.0 mm overlap/side past Ø58 mm hole (safe against chipped drywall)
 W_BAR = 16.0
-H_BAR = 7.0                           # 3.6 mm hex pocket + 1.5 mm bearing shelf + 1.9 mm conical funnel
+H_BAR = 7.2                           # 2.0 mm funnel + 3.5 mm captive nut slot + 1.7 mm solid roof
 R_BAR_CORNER = 3.0
 BULGE_X = 19.6                        # Drops into 22.0 mm bay between X=±11.0 guide posts (±1.2 mm X lock)
 BULGE_Y = 20.4                        # Extends 1.4 mm/side past Y=±8.8 post inner faces
 BULGE_R = 3.0
-AF_NUT_PKT = 9.05                     # +0.32 mm clearance over 8.73 mm #8-32 hex nut
-H_NUT_PKT = 3.6                       # Recessed from top face (Z = 3.4 -> 7.0 mm)
-FUNNEL_DEPTH = 1.9                    # 45 deg conical screw lead-in on underside (Ø8.4 -> Ø4.6 mm)
-FUNNEL_R_BOT = R_SCREW_CLR + FUNNEL_DEPTH  # 4.2 mm (Ø8.4 mm entry mouth)
+AF_NUT_SLOT = 8.95                    # +0.22 mm snug side-entry slot over 8.73 mm #8-32 hex nut
+H_NUT_SLOT = 3.5                      # +0.32 mm vertical clearance over 3.18 mm nut
+Z_NUT_BOT = 2.0                       # Directly above the 2.0 mm conical screw funnel
+FUNNEL_DEPTH = 2.0                    # 45 deg conical screw lead-in on underside (Ø9.0 -> Ø5.0 mm)
+FUNNEL_R_BOT = R_SCREW_CLR + FUNNEL_DEPTH  # 4.5 mm (Ø9.0 mm entry mouth)
 
 # Part 3: Flush Cosmetic Center Plug
 D_PLUG = 11.8                         # 0.10 mm radial gap in Ø12.0 mm well
@@ -85,10 +88,10 @@ PLUG_RIB_WIDTH = 0.8
 
 
 def build_faceplate() -> Part:
-    """Part 1: Flat-backed 1.6 mm ceiling faceplate with centering collar, radial ribs,
-    support-free #8-32 screw well, and 4x buttressed anti-rotation guide posts."""
+    """Part 1: Flat-backed 1.6 mm ceiling faceplate with 45 deg conical screw well (no weak bridge),
+    full-height Z=10.0 mm stiffening ribs, 4x peaked buttressed guide posts, and hidden alignment notches."""
     with BuildPart() as bp:
-        # 1. Main revolved body: 1.6 mm flat-backed faceplate (0.8 mm x 45 deg front chamfer) + collar + central boss
+        # 1. Main revolved body: 1.6 mm flat-backed faceplate + centering collar + 45 deg conical screw boss
         with BuildSketch(Plane.XZ):
             with BuildLine():
                 Polyline(
@@ -102,53 +105,55 @@ def build_faceplate() -> Part:
                     (R_COLLAR_IN, Z_COLLAR_TOP),
                     (R_COLLAR_IN, T_FACE),
                     (R_BOSS_OUT, T_FACE),
-                    (R_BOSS_OUT, Z_SHELF_TOP),
-                    (R_SCREW_CLR, Z_SHELF_TOP),
-                    (R_SCREW_CLR, Z_SHELF_BOT),
-                    (R_BOSS_IN, Z_SHELF_BOT),
+                    (R_BOSS_OUT, Z_BOSS_TOP),
+                    (R_SCREW_CLR, Z_BOSS_TOP),
+                    (R_SCREW_CLR, Z_CONE_END),
+                    (R_BOSS_IN, Z_CONE_START),
                     (R_BOSS_IN, 0.0),
                 )
             make_face()
         revolve(axis=Axis.Z)
 
-        # 2. Support-free 2-layer sequential bridge at Z = 7.0 -> 7.4 mm
-        with BuildSketch(Plane.XY.offset(Z_SHELF_BOT)):
-            Circle(R_BOSS_IN + 0.1)
-            Rectangle(D_SCREW_CLR, D_BOSS_IN + 0.4, mode=Mode.SUBTRACT)
-        extrude(amount=STEP_LAYER_H)
-
-        with BuildSketch(Plane.XY.offset(Z_SHELF_BOT + STEP_LAYER_H)):
-            Circle(R_BOSS_IN + 0.1)
-            Rectangle(D_SCREW_CLR, D_SCREW_CLR, mode=Mode.SUBTRACT)
-        extrude(amount=STEP_LAYER_H)
-
-        # 3. 4x radial stiffening ribs connecting central boss to centering collar
+        # 2. 4x FULL-HEIGHT (Z = 1.6 -> 10.0 mm) radial stiffening ribs tying boss top to collar & faceplate
         with BuildSketch(Plane.XY.offset(T_FACE)):
             with PolarLocations(radius=0.0, count=RIB_COUNT):
                 with Locations(((R_BOSS_OUT + R_COLLAR_IN) / 2.0, 0.0)):
-                    Rectangle(R_COLLAR_IN - R_BOSS_OUT + 1.0, T_RIB)
+                    Rectangle(R_COLLAR_IN - R_BOSS_OUT + 1.4, T_RIB)
         extrude(amount=Z_RIB_TOP - T_FACE)
 
-        # 4. 4x reinforced anti-rotation guide posts flanking the 16.0 mm toggle bar
-        # Upper post: 6.5 x 5.0 mm (Y = ±8.8..13.8, X = ±11.0..17.5), plus 45 deg outer buttress
-        # widening to Y = ±19.2 mm below Z = 9.6 mm (fuses cleanly into the centering collar wall).
+        # 3. Hidden alignment tick notches at 0 deg & 180 deg on front rim of Ø12.0 mm well
+        # Shows toggle-bar channel (X-axis) from below; completely hidden once flush plug is installed.
+        for sx in (-1, 1):
+            with BuildPart(mode=Mode.PRIVATE) as notch_bp:
+                with BuildSketch(Plane.XY):
+                    with Locations((sx * (R_BOSS_IN + 0.3), 0.0)):
+                        Polygon(
+                            (sx * 0.6, 0.0),
+                            (-sx * 0.5, 0.7),
+                            (-sx * 0.5, -0.7),
+                        )
+                extrude(amount=1.4)
+            insert(notch_bp.part, mode=Mode.SUBTRACT)
+
+        # 4. 4x reinforced peaked anti-rotation guide posts
+        # Full 5.0 mm body + 45 deg outer buttress fused into collar + 45 deg peaked ridge tip (no flat perch!)
         for sx in (-1, 1):
             for sy in (-1, 1):
                 with BuildPart(mode=Mode.PRIVATE) as post_bp:
                     with BuildSketch(Plane.YZ.offset(sx * POST_X_CENTER)):
                         y_in = sy * POST_Y_INNER
                         y_out = sy * (POST_Y_INNER + POST_THICK_Y)
+                        y_mid = sy * (POST_Y_INNER + POST_THICK_Y / 2.0)  # 45 deg peak ridge at Y = ±11.3 mm
                         y_but = sy * POST_BUTTRESS_Y
-                        y_ch = sy * (POST_Y_INNER + POST_CHAMFER)
                         with BuildLine():
                             Polyline(
                                 (y_in, T_FACE - 0.2),
                                 (y_but, T_FACE - 0.2),
                                 (y_but, POST_BUTTRESS_Z_KNEE),
                                 (y_out, POST_BUTTRESS_Z_TOP),
-                                (y_out, Z_POST_TOP),
-                                (y_ch, Z_POST_TOP),
-                                (y_in, Z_POST_TOP - POST_CHAMFER),
+                                (y_out, Z_POST_TOP - POST_PEAK_H),
+                                (y_mid, Z_POST_TOP),
+                                (y_in, Z_POST_TOP - POST_PEAK_H),
                                 (y_in, T_FACE - 0.2),
                             )
                         make_face()
@@ -159,28 +164,39 @@ def build_faceplate() -> Part:
 
 
 def build_toggle_bar() -> Part:
-    """Part 2: 70 x 16 x 7 mm rear toggle bar with 19.6 x 20.4 mm central X-locking bulge,
-    captive #8-32 hex nut pocket, and 45 deg conical screw-guide funnel on underside."""
-    r_hex_circ = AF_NUT_PKT / math.sqrt(3.0)
+    """Part 2: 70 x 16 x 7.2 mm rear toggle bar with 19.6 x 20.4 mm X-locking bulge,
+    side-entry captive #8-32 hex nut trap (solid roof — impossible to pop out!), and 45 deg screw funnel."""
+    r_hex_circ = AF_NUT_SLOT / math.sqrt(3.0)
+    half_af = AF_NUT_SLOT / 2.0
     with BuildPart() as bp:
-        # Solid rounded bar + central X-locking bulge (trapped within 22.0 mm X-bay between guide posts)
+        # 1. Solid rounded bar + central X-locking bulge
         with BuildSketch(Plane.XY):
             RectangleRounded(L_BAR, W_BAR, R_BAR_CORNER)
             RectangleRounded(BULGE_X, BULGE_Y, BULGE_R)
         extrude(amount=H_BAR)
 
-        # Captive #8-32 hex nut pocket recessed from top face (Z = 3.4 -> 7.0 mm)
-        with BuildSketch(Plane.XY.offset(H_BAR)):
-            RegularPolygon(radius=r_hex_circ, side_count=6, major_radius=True)
-        extrude(amount=-H_NUT_PKT, mode=Mode.SUBTRACT)
+        # 2. Side-entry captive #8-32 hex nut slot (Z = 2.0 -> 5.5 mm, opens out +Y side)
+        # Solid 1.7 mm roof above (Z = 5.5 -> 7.2 mm) bridges 8.95 mm cleanly with zero supports!
+        # Hex back nose centered at (0, 0) locks nut concentric with screw hole and prevents spinning.
+        with BuildSketch(Plane.XY.offset(Z_NUT_BOT)):
+            with BuildLine():
+                Polyline(
+                    (-half_af, BULGE_Y / 2.0 + 1.0),
+                    (-half_af, -r_hex_circ / 2.0),
+                    (0.0, -r_hex_circ),
+                    (half_af, -r_hex_circ / 2.0),
+                    (half_af, BULGE_Y / 2.0 + 1.0),
+                    (-half_af, BULGE_Y / 2.0 + 1.0),
+                )
+            make_face()
+        extrude(amount=H_NUT_SLOT, mode=Mode.SUBTRACT)
 
-        # Center Ø4.6 mm clearance through-hole
+        # 3. Center Ø5.0 mm screw clearance through-hole
         with BuildSketch(Plane.XY):
             Circle(R_SCREW_CLR)
         extrude(amount=H_BAR + 1.0, mode=Mode.SUBTRACT)
 
-        # 45 deg conical screw-guide funnel on bottom face (Z = 0 -> 1.9 mm, Ø8.4 -> Ø4.6 mm)
-        # Prints 100% support-free and self-centers the #8-32 screw tip straight into the hex nut!
+        # 4. 45 deg conical screw-guide funnel on bottom face (Z = 0 -> 2.0 mm, Ø9.0 -> Ø5.0 mm)
         with BuildPart(mode=Mode.PRIVATE) as funnel_bp:
             with BuildSketch(Plane.XZ):
                 with BuildLine():
@@ -201,7 +217,6 @@ def build_toggle_bar() -> Part:
 def build_plug() -> Part:
     """Part 3: Ø11.8 mm flush press-fit cosmetic plug with 3x crush-ribs."""
     with BuildPart() as bp:
-        # Revolved disc + hollow skirt + 0.3 mm front micro-chamfer
         with BuildSketch(Plane.XZ):
             with BuildLine():
                 Polyline(
@@ -220,7 +235,6 @@ def build_plug() -> Part:
             make_face()
         revolve(axis=Axis.Z)
 
-        # 3x compliant crush-ribs @ 120 deg on outer skirt (tapered lead-in at top)
         with BuildPart(mode=Mode.PRIVATE) as rib_bp:
             with BuildSketch(Plane.XZ):
                 r_in = R_SKIRT - 0.3
